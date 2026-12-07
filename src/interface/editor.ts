@@ -101,7 +101,18 @@ export function renderStudio(
         <footer class="studio-footer">CONTENT IS DATA. THE ENGINE DOES THE REST.</footer>
       </div>`;
 
-    root.querySelector<HTMLButtonElement>("#studio-play")?.addEventListener("click", onPlay);\n    root.querySelector<HTMLButtonElement>("#studio-new")?.addEventListener("click", () => {\n      if (!confirm("Start a new experience? Export or save your current draft first.")) return;\n      const fresh: ExperiencePackage = { id: "new-experience", version: 1, title: "New experience", subtitle: "A new possibility", description: "", startScene: "start", scenes: { start: { id: "start", eyebrow: "BEGIN", title: "The beginning", text: ["Write your opening here."], choices: [] } }, artifacts: {} };\n      Object.keys(pkg).forEach(key => delete (pkg as unknown as Record<string, unknown>)[key]);\n      Object.assign(pkg, fresh); selectedId = "start"; persist(); render();\n    });\n    root.querySelector<HTMLButtonElement>("#studio-import")?.addEventListener("click", () => root.querySelector<HTMLInputElement>("#studio-import-file")?.click());\n    root.querySelector<HTMLInputElement>("#studio-import-file")?.addEventListener("change", async event => {\n      const file = (event.target as HTMLInputElement).files?.[0]; if (!file) return;\n      try { const imported = JSON.parse(await file.text()) as ExperiencePackage; const errors = validatePackage(imported); if (errors.length) throw new Error(errors.join(" "));\n        Object.keys(pkg).forEach(key => delete (pkg as unknown as Record<string, unknown>)[key]); Object.assign(pkg, imported); selectedId = pkg.startScene; persist(); render();\n      } catch (error) { alert(`Could not import package: ${error instanceof Error ? error.message : "Invalid JSON"}`); }\n    });
+    root.querySelector<HTMLButtonElement>("#studio-play")?.addEventListener("click", onPlay);
+    root.querySelector<HTMLButtonElement>("#studio-new")?.addEventListener("click", () => {\n      if (!confirm("Start a new experience? Export or save your current draft first.")) return;
+      const fresh: ExperiencePackage = { id: "new-experience", version: 1, title: "New experience", subtitle: "A new possibility", description: "", startScene: "start", scenes: { start: { id: "start", eyebrow: "BEGIN", title: "The beginning", text: ["Write your opening here."], choices: [] } }, artifacts: {} };
+      Object.keys(pkg).forEach(key => delete (pkg as unknown as Record<string, unknown>)[key]);
+      Object.assign(pkg, fresh); selectedId = "start"; persist(); render();
+    });
+    root.querySelector<HTMLButtonElement>("#studio-import")?.addEventListener("click", () => root.querySelector<HTMLInputElement>("#studio-import-file")?.click());
+    root.querySelector<HTMLInputElement>("#studio-import-file")?.addEventListener("change", async event => {\n      const file = (event.target as HTMLInputElement).files?.[0]; if (!file) return;
+      try { const imported = JSON.parse(await file.text()) as ExperiencePackage; const errors = validatePackage(imported); if (errors.length) throw new Error(errors.join(" "));
+        Object.keys(pkg).forEach(key => delete (pkg as unknown as Record<string, unknown>)[key]); Object.assign(pkg, imported); selectedId = pkg.startScene; persist(); render();
+      } catch (error) { alert(`Could not import package: ${error instanceof Error ? error.message : "Invalid JSON"}`); }
+    });
     root.querySelector<HTMLButtonElement>("#studio-save")?.addEventListener("click", () => {
       syncFields();
       persist();
@@ -110,7 +121,9 @@ export function renderStudio(
     root.querySelector<HTMLButtonElement>("#studio-export")?.addEventListener("click", () => {
       syncFields();
       persist();
-      const errors = validatePackage(pkg);\n      if (errors.length) { notice = `Cannot export: ${errors.join(" ")}`; updateStatus(); alert(notice); return; }\n      const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" });
+      const errors = validatePackage(pkg);
+      if (errors.length) { notice = `Cannot export: ${errors.join(" ")}`; updateStatus(); alert(notice); return; }
+      const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -135,7 +148,14 @@ export function renderStudio(
       persist();
       render();
     });
-    root.querySelector<HTMLButtonElement>("#studio-add-action")?.addEventListener("click", () => {\n      syncFields(); const actions = pkg.scenes[selectedId].actions ?? (pkg.scenes[selectedId].actions = []);\n      const action: RealWorldAction = { id: uniqueId("action"), type: "reflection", title: "New action", instruction: "Describe a safe, optional action." }; actions.push(action); persist(); render();\n    });\n    root.querySelectorAll<HTMLButtonElement>("[data-remove-action]").forEach(button => button.addEventListener("click", () => { syncFields(); pkg.scenes[selectedId].actions?.splice(Number(button.dataset.removeAction), 1); persist(); render(); }));\n    root.querySelector<HTMLButtonElement>("#studio-add-artifact")?.addEventListener("click", () => {\n      syncFields(); pkg.artifacts ??= {}; const id = uniqueId("artifact"); const artifact: Artifact = { id, name: "New artifact", description: "Describe what this collectible represents.", symbol: "◈" }; pkg.artifacts[id] = artifact; persist(); render();\n    });\n    root.querySelectorAll<HTMLButtonElement>("[data-remove-artifact]").forEach(button => button.addEventListener("click", () => { syncFields(); const artifact = Object.values(pkg.artifacts ?? {})[Number(button.dataset.removeArtifact)]; if (artifact) delete pkg.artifacts?.[artifact.id]; persist(); render(); }));\n    root.querySelector<HTMLButtonElement>("#studio-add-choice")?.addEventListener("click", () => {
+    root.querySelector<HTMLButtonElement>("#studio-add-action")?.addEventListener("click", () => {\n      syncFields(); const actions = pkg.scenes[selectedId].actions ?? (pkg.scenes[selectedId].actions = []);
+      const action: RealWorldAction = { id: uniqueId("action"), type: "reflection", title: "New action", instruction: "Describe a safe, optional action." }; actions.push(action); persist(); render();
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-remove-action]").forEach(button => button.addEventListener("click", () => { syncFields(); pkg.scenes[selectedId].actions?.splice(Number(button.dataset.removeAction), 1); persist(); render(); }));
+    root.querySelector<HTMLButtonElement>("#studio-add-artifact")?.addEventListener("click", () => {\n      syncFields(); pkg.artifacts ??= {}; const id = uniqueId("artifact"); const artifact: Artifact = { id, name: "New artifact", description: "Describe what this collectible represents.", symbol: "◈" }; pkg.artifacts[id] = artifact; persist(); render();
+    });
+    root.querySelectorAll<HTMLButtonElement>("[data-remove-artifact]").forEach(button => button.addEventListener("click", () => { syncFields(); const artifact = Object.values(pkg.artifacts ?? {})[Number(button.dataset.removeArtifact)]; if (artifact) delete pkg.artifacts?.[artifact.id]; persist(); render(); }));
+    root.querySelector<HTMLButtonElement>("#studio-add-choice")?.addEventListener("click", () => {
       syncFields();
       const choice: Choice = { id: uniqueId("choice"), label: "New choice", next: pkg.startScene };
       pkg.scenes[selectedId].choices.push(choice);
@@ -169,7 +189,12 @@ export function renderStudio(
         updatePreview();
       });
     });
-    root.querySelectorAll<HTMLInputElement>("[data-action-title]").forEach(input => input.addEventListener("input", () => { syncFields(); }));\n    root.querySelectorAll<HTMLTextAreaElement>("[data-action-instruction]").forEach(input => input.addEventListener("input", () => { syncFields(); }));\n    root.querySelectorAll<HTMLSelectElement>("[data-action-type]").forEach(input => input.addEventListener("change", () => { syncFields(); }));\n    root.querySelectorAll<HTMLInputElement>("[data-artifact-id], [data-artifact-name], [data-artifact-symbol]").forEach(input => input.addEventListener("input", () => { syncFields(); }));\n    root.querySelectorAll<HTMLTextAreaElement>("[data-artifact-description]").forEach(input => input.addEventListener("input", () => { syncFields(); }));\n    root.querySelectorAll<HTMLSelectElement>("[data-choice-target]").forEach(select => {
+    root.querySelectorAll<HTMLInputElement>("[data-action-title]").forEach(input => input.addEventListener("input", () => { syncFields(); }));
+    root.querySelectorAll<HTMLTextAreaElement>("[data-action-instruction]").forEach(input => input.addEventListener("input", () => { syncFields(); }));
+    root.querySelectorAll<HTMLSelectElement>("[data-action-type]").forEach(input => input.addEventListener("change", () => { syncFields(); }));
+    root.querySelectorAll<HTMLInputElement>("[data-artifact-id], [data-artifact-name], [data-artifact-symbol]").forEach(input => input.addEventListener("input", () => { syncFields(); }));
+    root.querySelectorAll<HTMLTextAreaElement>("[data-artifact-description]").forEach(input => input.addEventListener("input", () => { syncFields(); }));
+    root.querySelectorAll<HTMLSelectElement>("[data-choice-target]").forEach(select => {
       select.value = current.choices[Number(select.dataset.choiceTarget)]?.next ?? pkg.startScene;
       select.addEventListener("change", () => {
         syncFields();
@@ -188,8 +213,17 @@ export function renderStudio(
     if (title) scene.title = title.value;
     if (eyebrow) scene.eyebrow = eyebrow.value;
     if (text) scene.text = text.value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-    if (packageTitle) pkg.title = packageTitle.value;\n    pkg.id = root.querySelector<HTMLInputElement>("#package-id")?.value.trim() || pkg.id;\n    pkg.version = Number(root.querySelector<HTMLInputElement>("#package-version")?.value || 1);\n    pkg.description = root.querySelector<HTMLInputElement>("#package-description")?.value ?? pkg.description;
-    if (packageSubtitle) pkg.subtitle = packageSubtitle.value;\n    const enabled = root.querySelector<HTMLInputElement>("#campaign-enabled")?.checked;\n    if (enabled) pkg.campaign = { id: root.querySelector<HTMLInputElement>("#campaign-id")?.value.trim() || "campaign", title: root.querySelector<HTMLInputElement>("#campaign-title")?.value.trim() || "Campaign", chapterNumber: Number(root.querySelector<HTMLInputElement>("#campaign-number")?.value || 1), totalChapters: Number(root.querySelector<HTMLInputElement>("#campaign-total")?.value || 1), previousPackageId: root.querySelector<HTMLInputElement>("#campaign-previous")?.value.trim() || undefined, finalArtifactId: root.querySelector<HTMLInputElement>("#campaign-final-artifact")?.value.trim() || undefined }; else delete pkg.campaign;\n    const completionArtifact = root.querySelector<HTMLSelectElement>("#completion-artifact")?.value;\n    pkg.completion ??= {}; if (completionArtifact) pkg.completion.artifactId = completionArtifact; else delete pkg.completion.artifactId;\n    pkg.completion.requiredScenes = (root.querySelector<HTMLInputElement>("#completion-scenes")?.value ?? "").split(",").map(value => value.trim()).filter(Boolean);\n    pkg.completion.requiredActions = (root.querySelector<HTMLInputElement>("#completion-actions")?.value ?? "").split(",").map(value => value.trim()).filter(Boolean);
+    if (packageTitle) pkg.title = packageTitle.value;
+    pkg.id = root.querySelector<HTMLInputElement>("#package-id")?.value.trim() || pkg.id;
+    pkg.version = Number(root.querySelector<HTMLInputElement>("#package-version")?.value || 1);
+    pkg.description = root.querySelector<HTMLInputElement>("#package-description")?.value ?? pkg.description;
+    if (packageSubtitle) pkg.subtitle = packageSubtitle.value;
+    const enabled = root.querySelector<HTMLInputElement>("#campaign-enabled")?.checked;
+    if (enabled) pkg.campaign = { id: root.querySelector<HTMLInputElement>("#campaign-id")?.value.trim() || "campaign", title: root.querySelector<HTMLInputElement>("#campaign-title")?.value.trim() || "Campaign", chapterNumber: Number(root.querySelector<HTMLInputElement>("#campaign-number")?.value || 1), totalChapters: Number(root.querySelector<HTMLInputElement>("#campaign-total")?.value || 1), previousPackageId: root.querySelector<HTMLInputElement>("#campaign-previous")?.value.trim() || undefined, finalArtifactId: root.querySelector<HTMLInputElement>("#campaign-final-artifact")?.value.trim() || undefined }; else delete pkg.campaign;
+    const completionArtifact = root.querySelector<HTMLSelectElement>("#completion-artifact")?.value;
+    pkg.completion ??= {}; if (completionArtifact) pkg.completion.artifactId = completionArtifact; else delete pkg.completion.artifactId;
+    pkg.completion.requiredScenes = (root.querySelector<HTMLInputElement>("#completion-scenes")?.value ?? "").split(",").map(value => value.trim()).filter(Boolean);
+    pkg.completion.requiredActions = (root.querySelector<HTMLInputElement>("#completion-actions")?.value ?? "").split(",").map(value => value.trim()).filter(Boolean);
     root.querySelectorAll<HTMLInputElement>("[data-choice-label]").forEach(input => {
       const choice = scene.choices[Number(input.dataset.choiceLabel)];
       if (choice) choice.label = input.value;
