@@ -236,6 +236,46 @@ export function renderStudio(
       const choice = scene.choices[Number(select.dataset.choiceTarget)];
       if (choice) choice.next = select.value;
     });
+    root.querySelectorAll<HTMLInputElement>("[data-action-title]").forEach(input => {
+      const action = scene.actions?.[Number(input.dataset.actionTitle)];
+      if (action) action.title = input.value;
+    });
+    root.querySelectorAll<HTMLSelectElement>("[data-action-type]").forEach(input => {
+      const action = scene.actions?.[Number(input.dataset.actionType)];
+      if (action) action.type = input.value as RealWorldAction["type"];
+    });
+    root.querySelectorAll<HTMLTextAreaElement>("[data-action-instruction]").forEach(input => {
+      const action = scene.actions?.[Number(input.dataset.actionInstruction)];
+      if (action) action.instruction = input.value;
+    });
+    const artifacts = Object.values(pkg.artifacts ?? {});
+    root.querySelectorAll<HTMLInputElement>("[data-artifact-id]").forEach(input => {
+      const artifact = artifacts[Number(input.dataset.artifactId)];
+      if (!artifact) return;
+      const oldId = artifact.id;
+      const nextId = input.value.trim() || oldId;
+      if (oldId !== nextId) {
+        delete pkg.artifacts?.[oldId];
+        artifact.id = nextId;
+        if (pkg.artifacts) pkg.artifacts[nextId] = artifact;
+        if (pkg.completion?.artifactId === oldId) pkg.completion.artifactId = nextId;
+        if (pkg.campaign?.finalArtifactId === oldId) pkg.campaign.finalArtifactId = nextId;
+        const option = root.querySelector<HTMLOptionElement>(`#completion-artifact option[value="${oldId}"]`);
+        if (option) { option.value = nextId; option.textContent = artifact.name; }
+      }
+    });
+    root.querySelectorAll<HTMLInputElement>("[data-artifact-name]").forEach(input => {
+      const artifact = artifacts[Number(input.dataset.artifactName)];
+      if (artifact) artifact.name = input.value;
+    });
+    root.querySelectorAll<HTMLInputElement>("[data-artifact-symbol]").forEach(input => {
+      const artifact = artifacts[Number(input.dataset.artifactSymbol)];
+      if (artifact) artifact.symbol = input.value;
+    });
+    root.querySelectorAll<HTMLTextAreaElement>("[data-artifact-description]").forEach(input => {
+      const artifact = artifacts[Number(input.dataset.artifactDescription)];
+      if (artifact) artifact.description = input.value;
+    });
   };
 
   const updatePreview = () => {
