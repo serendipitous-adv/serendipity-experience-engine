@@ -67,7 +67,7 @@ export function renderStudio(
         </header>
         <div class="studio-meta">
           <label><span>EXPERIENCE TITLE</span><input id="package-title" value="${esc(pkg.title)}" /></label>
-          <label><span>SUBTITLE</span><input id="package-subtitle" value="${esc(pkg.subtitle)}" /></label>
+          <label><span>PACKAGE ID</span><input id="package-id" value="${esc(pkg.id)}" /></label>\n          <label><span>VERSION</span><input id="package-version" type="number" min="1" value="${pkg.version}" /></label>\n          <label><span>SUBTITLE</span><input id="package-subtitle" value="${esc(pkg.subtitle)}" /></label>\n          <label class="studio-description"><span>DESCRIPTION</span><input id="package-description" value="${esc(pkg.description)}" /></label>
           <div class="studio-save-status" id="studio-status">${esc(notice)}</div>
         </div>
         <div class="studio-workspace">
@@ -188,7 +188,7 @@ export function renderStudio(
     if (title) scene.title = title.value;
     if (eyebrow) scene.eyebrow = eyebrow.value;
     if (text) scene.text = text.value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
-    if (packageTitle) pkg.title = packageTitle.value;
+    if (packageTitle) pkg.title = packageTitle.value;\n    pkg.id = root.querySelector<HTMLInputElement>("#package-id")?.value.trim() || pkg.id;\n    pkg.version = Number(root.querySelector<HTMLInputElement>("#package-version")?.value || 1);\n    pkg.description = root.querySelector<HTMLInputElement>("#package-description")?.value ?? pkg.description;
     if (packageSubtitle) pkg.subtitle = packageSubtitle.value;\n    const enabled = root.querySelector<HTMLInputElement>("#campaign-enabled")?.checked;\n    if (enabled) pkg.campaign = { id: root.querySelector<HTMLInputElement>("#campaign-id")?.value.trim() || "campaign", title: root.querySelector<HTMLInputElement>("#campaign-title")?.value.trim() || "Campaign", chapterNumber: Number(root.querySelector<HTMLInputElement>("#campaign-number")?.value || 1), totalChapters: Number(root.querySelector<HTMLInputElement>("#campaign-total")?.value || 1), previousPackageId: root.querySelector<HTMLInputElement>("#campaign-previous")?.value.trim() || undefined }; else delete pkg.campaign;\n    const completionArtifact = root.querySelector<HTMLSelectElement>("#completion-artifact")?.value;\n    pkg.completion ??= {}; if (completionArtifact) pkg.completion.artifactId = completionArtifact; else delete pkg.completion.artifactId;
     root.querySelectorAll<HTMLInputElement>("[data-choice-label]").forEach(input => {
       const choice = scene.choices[Number(input.dataset.choiceLabel)];
