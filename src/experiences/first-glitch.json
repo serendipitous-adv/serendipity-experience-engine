@@ -1,0 +1,130 @@
+{
+  "id": "first-glitch",
+  "version": 1,
+  "title": "BREAK THE MATRIX",
+  "subtitle": "A small experiment in possibility",
+  "description": "An introductory experience about noticing assumptions and testing alternatives in the real world.",
+  "startScene": "wake",
+  "scenes": {
+    "wake": {
+      "id": "wake",
+      "eyebrow": "SIGNAL DETECTED",
+      "title": "The routine",
+      "text": [
+        "You wake to a list of things that apparently need doing. Earn. Spend. Maintain. Repeat.",
+        "None of the tasks is especially strange. That is what makes the pattern difficult to see.",
+        "A quiet line appears at the bottom of the screen: WHO DECIDED THIS WAS THE ONLY WAY?"
+      ],
+      "choices": [
+        { "id": "inspect", "label": "Inspect the pattern", "next": "pattern", "effects": [{ "type": "discover", "id": "the_pattern" }, { "type": "journal", "text": "A familiar routine can hide assumptions." }] },
+        { "id": "question", "label": "Ask who wrote the rules", "next": "question", "effects": [{ "type": "setFlag", "key": "questions_rules", "value": true }] },
+        { "id": "ignore", "label": "Get on with the day", "next": "street" }
+      ]
+    },
+    "pattern": {
+      "id": "pattern",
+      "eyebrow": "OBSERVATION",
+      "title": "A pattern is not a law of nature",
+      "text": [
+        "You notice that the routine is held together by countless small agreements: what counts as work, what counts as value, who gets access, what people expect from one another.",
+        "Some agreements are useful. Some are inherited. Some could be changed."
+      ],
+      "choices": [
+        { "id": "continue", "label": "Look outside", "next": "street" },
+        { "id": "write", "label": "Keep this observation", "next": "street", "effects": [{ "type": "journal", "text": "A system can feel inevitable without being inevitable." }] }
+      ]
+    },
+    "question": {
+      "id": "question",
+      "eyebrow": "NO CENTRAL CONTROL ROOM",
+      "title": "The rules are everywhere",
+      "text": [
+        "There is no single machine operator waiting behind a curtain. The pattern is reproduced through ordinary habits, incentives, institutions, and decisions.",
+        "That means there is no single switch. It also means people can experiment with different agreements."
+      ],
+      "choices": [
+        { "id": "continue", "label": "Look outside", "next": "street", "effects": [{ "type": "discover", "id": "shared_agency" }] }
+      ]
+    },
+    "street": {
+      "id": "street",
+      "eyebrow": "THE WORLD IS NOT FINISHED",
+      "title": "A small opening",
+      "text": [
+        "On the street, you see an empty patch of ground. A few wild plants have pushed through the hard soil. Someone has left a handwritten note: WHAT COULD GROW HERE?",
+        "You could keep walking. Or you could test a different kind of answer."
+      ],
+      "actions": [
+        {
+          "id": "notice_possibility",
+          "type": "observe",
+          "title": "Notice one unused possibility",
+          "instruction": "Look around wherever you already are. Identify one overlooked resource, space, skill, or opportunity that could be useful to more than one person.",
+          "safeAlternative": "If you are indoors or cannot go outside, think of a shared resource in your neighborhood or online community."
+        }
+      ],
+      "choices": [
+        { "id": "garden", "label": "Imagine a shared garden", "next": "commons", "effects": [{ "type": "discover", "id": "the_commons" }] },
+        { "id": "exchange", "label": "Imagine a place to exchange skills", "next": "commons", "effects": [{ "type": "discover", "id": "mutual_exchange" }] },
+        { "id": "walk", "label": "Keep walking, but remember the question", "next": "ending", "effects": [{ "type": "journal", "text": "What could grow here?" }] }
+      ]
+    },
+    "commons": {
+      "id": "commons",
+      "eyebrow": "A DIFFERENT AGREEMENT",
+      "title": "The commons",
+      "text": [
+        "A commons is not simply a place with no rules. It is something people care for together, with agreements they can understand and shape.",
+        "A garden, a tool library, a neighborhood meal, a shared map of useful knowledge: small examples can make a different future tangible."
+      ],
+      "actions": [
+        {
+          "id": "make_small_offer",
+          "type": "contribute",
+          "title": "Make one small offer",
+          "instruction": "Think of one useful thing you could offer to a shared effort: time, knowledge, a tool, a ride, a meal, or simply a question.",
+          "safeAlternative": "You do not need to contact anyone now. Write the offer privately or keep it as an idea."
+        }
+      ],
+      "choices": [
+        { "id": "gift", "label": "What if value moved through generosity?", "next": "gift" },
+        { "id": "end", "label": "Carry the idea into the world", "next": "ending" }
+      ]
+    },
+    "gift": {
+      "id": "gift",
+      "eyebrow": "A DIFFERENT KIND OF VALUE",
+      "title": "The gift",
+      "text": [
+        "Not every useful act needs an immediate price or a guaranteed return. A gift can create trust, possibility, and relationships that a transaction alone may not produce.",
+        "This does not mean everything should be free, or that people should be pressured to give. It means generosity is one tool among many for organizing a human world."
+      ],
+      "choices": [
+        { "id": "finish", "label": "I want to test a small possibility", "next": "ending", "effects": [{ "type": "discover", "id": "the_gift" }] }
+      ]
+    },
+    "ending": {
+      "id": "ending",
+      "eyebrow": "END OF MODULE 01",
+      "title": "The first glitch",
+      "text": [
+        "You have not escaped the world. You have noticed that parts of it are made and remade by people.",
+        "The next step does not need to be heroic. Notice something. Offer something. Make something with someone who wants to. Leave room for people to say no.",
+        "The world is not a finished product."
+      ],
+      "choices": []
+    }
+  },
+  "artifacts": {
+    "assumption": {
+      "id": "assumption",
+      "name": "The Assumption",
+      "description": "A reminder that familiar rules are not necessarily natural laws.",
+      "symbol": "◈"
+    }
+  },
+  "completion": {
+    "requiredScenes": ["ending"],
+    "artifactId": "assumption"
+  }
+}
