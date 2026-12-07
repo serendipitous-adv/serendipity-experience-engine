@@ -19,12 +19,12 @@ if (errors.length) {
   let showStudio: () => void;
   const showCatalog = () => renderCatalog(root, runtime, showPlay, showStudio);
   const showPlay = () => render(root, runtime, showStudio, showCatalog);
-  showStudio = () => renderStudio(root, pkg, showPlay);
-  showHome(root, runtime, showPlay, showStudio);
+  showStudio = () => renderStudio(root, pkg, () => showHome(root, runtime, showPlay, showStudio, showCatalog));
+  showHome(root, runtime, showPlay, showStudio, showCatalog);
 }
 
 
-function showHome(root: HTMLElement, runtime: ExperienceRuntime, onPlay: () => void, onOpenStudio: () => void) {
+function showHome(root: HTMLElement, runtime: ExperienceRuntime, onPlay: () => void, onOpenStudio: () => void, onOpenCatalog: () => void) {
   const state = runtime.state;
   const routeNames: Record<string,string> = {home:"Home",map:"Map",messages:"Messages",seeds:"Seeds",quests:"Quests",guilds:"Guilds",stories:"Stories",profile:"Profile"};
   let route = "home";
@@ -49,9 +49,9 @@ function showHome(root: HTMLElement, runtime: ExperienceRuntime, onPlay: () => v
       const copy: Record<string,string> = {messages:"Conversations, invitations, and exchanges connect people across the network.",seeds:"A seed is a beginning: a person, idea, project, place, or initiative that can take root.",guilds:"Voluntary groups organizing around a shared purpose, interest, place, or mission."};
       body = '<div class="section-heading"><div class="world-eyebrow">A PART OF YOUR WORLD</div><h1>'+routeNames[route]+'</h1><p>'+copy[route]+'</p></div><section class="feature-panel"><div class="feature-symbol">'+({messages:"✉",seeds:"✳",guilds:"⚑"} as Record<string,string>)[route]+'</div><h2>'+({messages:"Connection is the beginning.",seeds:"Every great thing starts somewhere.",guilds:"Better things happen together."} as Record<string,string>)[route]+'</h2><p>'+({messages:"Messaging will connect players directly and through their Patches, guilds, and quests.",seeds:"Seeds will let participants create, claim, gift, and develop beginnings across the network.",guilds:"Guilds will give groups tools to organize, create quests, and steward shared resources."} as Record<string,string>)[route]+'</p><small>FOUNDATION PLANNED · NOT YET CONNECTED</small></section><button data-route="home">← Return home</button>';
     }
-    root.innerHTML = '<header class="world-header"><button class="world-brand" data-route="home"><b>S·N</b><span>SERENDIPITY NETWORK</span></button><span class="session-indicator">● LOCAL SESSION</span></header><main class="world-shell">' + body + '</main><nav class="world-nav">' + nav + '</nav>';
+    root.innerHTML = '<header class="world-header"><button class="world-brand" data-route="home"><b>S·N</b><span>SERENDIPITY NETWORK</span></button><span class="session-indicator">● LOCAL SESSION</span><button id="open-studio-home" class="world-studio">Studio ↗</button><button id="open-chapters-home" class="world-studio">Chapters</button></header><main class="world-shell">' + body + '</main><nav class="world-nav">' + nav + '</nav>';
     root.querySelectorAll<HTMLElement>("[data-route]").forEach(el=>el.addEventListener("click",()=>{route=el.dataset.route||"home";draw();}));
-    root.querySelector("#play-chapter")?.addEventListener("click",onPlay);\n    root.querySelector("#open-studio-home")?.addEventListener("click",onOpenStudio);
+    root.querySelector("#play-chapter")?.addEventListener("click",onPlay);\n    root.querySelector("#open-studio-home")?.addEventListener("click",onOpenStudio);\n    root.querySelector("#open-chapters-home")?.addEventListener("click",onOpenCatalog);
   };
   draw();
 }
