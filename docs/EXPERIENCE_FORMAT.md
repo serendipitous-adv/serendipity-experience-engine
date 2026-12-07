@@ -10,7 +10,7 @@ Experience packages are plain JSON. The engine interprets them; content authors 
 - `startScene`: first scene ID
 - `scenes`: dictionary of scene definitions
 - `artifacts`: collectible definitions
-- `completion`: optional completion rules and reward
+- `campaign`: optional campaign/chapter metadata (`id`, `title`, `chapterNumber`, `totalChapters`, optional `previousPackageId` and `finalArtifactId`)\n- `completion`: optional completion rules and reward
 
 ## Scene
 

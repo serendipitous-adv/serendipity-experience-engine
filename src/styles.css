@@ -176,3 +176,19 @@ footer span { color: var(--green); padding: 0 7px; }
   .studio-editor-foot { align-items: flex-start; flex-direction: column; }
   .studio-shell { padding-left: 12px; padding-right: 12px; }
 }
+
+
+/* Complete experience generator */
+.studio-campaign { margin: 14px 0 0; padding: 15px; border: 1px solid var(--line); border-radius: 7px; background: rgba(13,31,19,.55); }
+.studio-campaign-fields { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 10px; margin-top: 14px; }
+.studio-campaign-fields label, .studio-action-row label, .studio-artifact-row label { display: grid; gap: 6px; min-width: 0; }
+.studio-campaign-fields label > span, .studio-action-row label > span, .studio-artifact-row label > span, .studio-toggle { color: #77917e; font: 9px 'DM Mono', monospace; letter-spacing: .1em; }
+.studio-campaign-fields input, .studio-action-row input, .studio-action-row select, .studio-action-row textarea, .studio-artifact-row input, .studio-artifact-row textarea { width: 100%; min-width: 0; color: #e0eee3; background: rgba(4,16,8,.65); border: 1px solid rgba(157,207,171,.2); border-radius: 5px; padding: 9px; font: 11px 'DM Sans', sans-serif; }
+.studio-toggle { display: flex; align-items: center; gap: 7px; letter-spacing: .04em; }
+.studio-description { grid-column: span 2; }
+.studio-actions, .studio-artifacts { display: grid; gap: 10px; margin-top: 12px; }
+.studio-action-row, .studio-artifact-row { display: grid; grid-template-columns: minmax(120px,1fr) minmax(110px,.7fr) minmax(160px,1.4fr) 26px; gap: 8px; align-items: end; padding: 10px; border: 1px solid rgba(157,207,171,.12); border-radius: 5px; }
+.studio-artifact-row { grid-template-columns: minmax(90px,.7fr) minmax(120px,1fr) minmax(60px,.4fr) minmax(150px,1.5fr) 26px; }
+.studio-action-row textarea, .studio-artifact-row textarea { resize: vertical; line-height: 1.5; }
+@media (max-width: 900px) { .studio-campaign-fields { grid-template-columns: repeat(2, minmax(0,1fr)); } .studio-action-row, .studio-artifact-row { grid-template-columns: 1fr 1fr; } .studio-action-row .studio-remove, .studio-artifact-row .studio-remove { grid-column: 2; justify-self: end; width: 30px; } }
+@media (max-width: 680px) { .studio-campaign-fields { grid-template-columns: 1fr; } .studio-description { grid-column: auto; } .studio-action-row, .studio-artifact-row { grid-template-columns: 1fr; } .studio-action-row .studio-remove, .studio-artifact-row .studio-remove { grid-column: auto; } }
