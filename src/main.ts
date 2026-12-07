@@ -25,6 +25,10 @@ if (errors.length) {
 
 
 
+function escapeText(value: string): string {
+  return value.replace(/[&<>"\']/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "\'": "&#39;" })[character] ?? character);
+}
+
 function showWelcome(root: HTMLElement, enterWorld: () => void): void {
   root.innerHTML = `
     <main class="welcome-screen">
