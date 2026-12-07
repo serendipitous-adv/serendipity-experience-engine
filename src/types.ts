@@ -32,6 +32,10 @@ export interface Scene {
   title?: string;
   text: string[];
   image?: string;
+  imageAlt?: string;
+  imageCredit?: string;
+  imageSource?: string;
+  visualPhase?: "ordinary" | "fracture" | "possibility";
   actions?: RealWorldAction[];
   choices: Choice[];
 }
