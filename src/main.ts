@@ -31,32 +31,33 @@ function renderCatalog(
 ): void {
   const completed = runtime.state.completed;
   root.innerHTML = `
-    <header class="topbar">
+    <header class="topbar catalog-topbar">
       <div class="brand-mark">S<span>·</span>N</div>
-      <div class="topbar-title">SERENDIPITY NETWORK <span>GENESIS EXPERIENCE</span></div>
+      <div class="topbar-title">SERENDIPITY NETWORK <span>GENESIS EXPERIENCE / SYSTEM STATUS: UNSTABLE</span></div>
       <div class="play-header-actions"><button class="quiet" id="open-studio">Studio ↗</button></div>
     </header>
     <main class="catalog-shell">
       <section class="catalog-intro">
-        <div class="eyebrow">A NINE-CHAPTER JOURNEY</div>
-        <h1>Something is<br>beginning.</h1>
-        <p>Nine stories. Nine chapter balloons. One invitation to step into the real-world Urban Alchemy project.</p>
+        <div class="eyebrow">A NINE-CHAPTER INTERRUPTION</div>
+        <h1>The world is<br>not as fixed as it looks.</h1>
+        <p>You were told this was a game. That's true. It just isn't the whole truth.</p>
+        <div class="catalog-signal"><span class="signal-dot"></span> CONNECTION ESTABLISHED · REALITY CHECK PENDING</div>
         <div class="campaign-progress"><div><span>CHAPTER BALLOONS</span><strong>${completed ? "1" : "0"} <i>/ 9</i></strong></div><div class="progress-track"><span style="width:${completed ? "11.11" : "0"}%"></span></div></div>
       </section>
       <section class="chapter-index">
-        <div class="chapter-index-heading"><div><div class="eyebrow">THE GENESIS CAMPAIGN</div><h2>Choose your chapter</h2></div><span class="index-count">01 — 09</span></div>
+        <div class="chapter-index-heading"><div><div class="eyebrow">GENESIS PROTOCOL</div><h2>Break the matrix</h2></div><span class="index-count">01 — 09</span></div>
         <a class="chapter-link available" href="#chapter-1" id="chapter-1">
-          <span class="chapter-number">01</span><span class="chapter-copy"><strong>The Door That Wasn't There</strong><small>${completed ? "COMPLETED · 1 CHAPTER BALLOON EARNED" : "AVAILABLE NOW · CHAPTER 1"}</small></span><span class="chapter-arrow">${completed ? "↻" : "→"}</span>
+          <span class="chapter-number">01</span><span class="chapter-copy"><strong>The Glitch</strong><small>${completed ? "COMPLETED · CHAPTER BALLOON EARNED" : "SIGNAL DETECTED · ENTER"}</small></span><span class="chapter-arrow">${completed ? "↻" : "→"}</span>
         </a>
         ${[
           ["02","The Balloon"],["03","The Other Player"],["04","The Patch"],
           ["05","The Quest"],["06","The Alchemy"],["07","The Commons"],
           ["08","The Network"],["09","The Invitation"]
-        ].map(([number,title]) => `<div class="chapter-link locked"><span class="chapter-number">${number}</span><span class="chapter-copy"><strong>${title}</strong><small>COMING SOON</small></span><span class="chapter-lock">···</span></div>`).join("")}
+        ].map(([number,title]) => `<div class="chapter-link locked"><span class="chapter-number">${number}</span><span class="chapter-copy"><strong>${title}</strong><small> SIGNAL NOT YET RECEIVED </small></span><span class="chapter-lock">···</span></div>`).join("")}
       </section>
-      <section class="genesis-note"><span>✳</span><div><strong>Where the nine lead</strong><p>Collect all nine chapter balloons. Combine them to redeem one Genesis Balloon — your invitation to the Urban Alchemy real-world application.</p></div></section>
+      <section class="genesis-note"><span>✳</span><div><strong>THIS IS NOT THE ENDGAME</strong><p>Nine chapter balloons become one Genesis Balloon: the threshold from understanding the game to participating in its real-world ecosystem. The objective is not to win. It's to unlock agency — yours, and ours.</p></div></section>
     </main>
-    <footer>PLAY AT YOUR OWN PACE <span>·</span> YOUR PROGRESS IS SAVED ON THIS DEVICE</footer>
+    <footer>YOU ARE NOT REQUIRED TO BELIEVE ANYTHING <span>·</span> JUST KEEP LOOKING</footer>
   `;
   root.querySelector<HTMLAnchorElement>("#chapter-1")?.addEventListener("click", event => {
     event.preventDefault();
