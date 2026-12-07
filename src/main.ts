@@ -17,7 +17,7 @@ if (errors.length) {
 } else {
   const runtime = new ExperienceRuntime(pkg);
   let showStudio: () => void;
-  const showCatalog = () => renderCatalog(root, runtime, showPlay, showStudio);
+  const showCatalog = () => renderCatalog(root, runtime, showPlay, showStudio, () => showHome(root, runtime, showPlay, showStudio, showCatalog));
   const showPlay = () => render(root, runtime, showStudio, showCatalog);
   showStudio = () => renderStudio(root, pkg, () => showHome(root, runtime, showPlay, showStudio, showCatalog));
   showHome(root, runtime, showPlay, showStudio, showCatalog);
@@ -51,7 +51,9 @@ function showHome(root: HTMLElement, runtime: ExperienceRuntime, onPlay: () => v
     }
     root.innerHTML = '<header class="world-header"><button class="world-brand" data-route="home"><b>S·N</b><span>SERENDIPITY NETWORK</span></button><span class="session-indicator">● LOCAL SESSION</span><button id="open-studio-home" class="world-studio">Studio ↗</button><button id="open-chapters-home" class="world-studio">Chapters</button></header><main class="world-shell">' + body + '</main><nav class="world-nav">' + nav + '</nav>';
     root.querySelectorAll<HTMLElement>("[data-route]").forEach(el=>el.addEventListener("click",()=>{route=el.dataset.route||"home";draw();}));
-    root.querySelector("#play-chapter")?.addEventListener("click",onPlay);\n    root.querySelector("#open-studio-home")?.addEventListener("click",onOpenStudio);\n    root.querySelector("#open-chapters-home")?.addEventListener("click",onOpenCatalog);
+    root.querySelector("#play-chapter")?.addEventListener("click",onPlay);
+    root.querySelector("#open-studio-home")?.addEventListener("click",onOpenStudio);
+    root.querySelector("#open-chapters-home")?.addEventListener("click",onOpenCatalog);
   };
   draw();
 }
@@ -60,7 +62,8 @@ function renderCatalog(
   root: HTMLElement,
   runtime: ExperienceRuntime,
   onPlay: () => void,
-  onOpenStudio: () => void
+  onOpenStudio: () => void,
+  onHome: () => void
 ): void {
   const completed = runtime.state.completed;
   const chapters = [
@@ -79,7 +82,7 @@ function renderCatalog(
     <header class="topbar catalog-topbar">
       <div class="brand-mark">S<span>·</span>N</div>
       <div class="topbar-title">SERENDIPITY NETWORK <span>GENESIS EXPERIENCE / MECHANICS PROTOCOL</span></div>
-      <div class="play-header-actions"><button class="quiet" id="open-studio">Studio ↗</button></div>
+      <div class="play-header-actions"><button class="quiet" id="back-home">Home</button><button class="quiet" id="open-studio">Studio ↗</button></div>
     </header>
     <main class="catalog-shell">
       <section class="catalog-intro">
@@ -107,5 +110,5 @@ function renderCatalog(
     event.preventDefault();
     onPlay();
   });
-  root.querySelector<HTMLButtonElement>("#open-studio")?.addEventListener("click", onOpenStudio);
+  root.querySelector<HTMLButtonElement>("#open-studio")?.addEventListener("click", onOpenStudio);\n  root.querySelector<HTMLButtonElement>("#back-home")?.addEventListener("click", onHome);
 }
