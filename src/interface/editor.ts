@@ -1,4 +1,4 @@
-import type { ExperiencePackage, Scene, Choice } from "../types";
+import type { ExperiencePackage, Choice } from "../types";
 
 const esc = (value: string) => value.replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
