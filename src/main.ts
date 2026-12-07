@@ -20,9 +20,31 @@ if (errors.length) {
   const showCatalog = () => renderCatalog(root, runtime, showPlay, showStudio, () => showHome(root, runtime, showPlay, showStudio, showCatalog));
   const showPlay = () => render(root, runtime, showStudio, showCatalog);
   showStudio = () => renderStudio(root, pkg, () => showHome(root, runtime, showPlay, showStudio, showCatalog));
-  showHome(root, runtime, showPlay, showStudio, showCatalog);
+  showWelcome(root, () => showHome(root, runtime, showPlay, showStudio, showCatalog));
 }
 
+
+
+function showWelcome(root: HTMLElement, enterWorld: () => void): void {
+  root.innerHTML = `
+    <main class="welcome-screen">
+      <div class="welcome-atmosphere" aria-hidden="true">
+        <div class="welcome-ring ring-one"></div>
+        <div class="welcome-ring ring-two"></div>
+        <div class="welcome-ring ring-three"></div>
+        <div class="welcome-horizon"></div>
+      </div>
+      <section class="welcome-content">
+        <div class="welcome-mark">S<span>·</span>N</div>
+        <p class="welcome-kicker">SERENDIPITY NETWORK</p>
+        <h1>Welcome.</h1>
+        <button class="enter-world-button" id="enter-world">Enter world <span>→</span></button>
+      </section>
+      <div class="welcome-footer">A WORLD IN THE MAKING</div>
+    </main>
+  `;
+  root.querySelector<HTMLButtonElement>("#enter-world")?.addEventListener("click", enterWorld);
+}
 
 function showHome(root: HTMLElement, runtime: ExperienceRuntime, onPlay: () => void, onOpenStudio: () => void, onOpenCatalog: () => void) {
   const state = runtime.state;
