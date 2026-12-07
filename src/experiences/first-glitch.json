@@ -1,227 +1,149 @@
 {
   "id": "genesis-chapter-01",
-  "version": 3,
+  "version": 4,
   "title": "THE GLITCH",
-  "subtitle": "Genesis · Chapter One · Break the Matrix",
-  "description": "An ordinary night, a route that no longer runs, and a room full of things the world insists are useless. The first crack in a story everyone has agreed to live inside.",
+  "subtitle": "Genesis · Chapter One · Game State",
+  "description": "A short playable introduction to how the game remembers what happens: discoveries, flags, journal entries, and saved progress.",
   "campaign": {
     "id": "genesis",
     "title": "Genesis",
     "chapterNumber": 1,
     "totalChapters": 9
   },
-  "startScene": "last_stop",
+  "startScene": "signal",
   "scenes": {
-    "last_stop": {
-      "id": "last_stop",
-      "eyebrow": "FRAME 01 · SERVICE NORMAL",
-      "title": "The last bus never comes",
-      "visualPhase": "ordinary",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Main_Street_at_night.jpg?width=1400",
-      "imageAlt": "A quiet main street at night, storefronts lit against the dark.",
-      "imageCredit": "James Cridland · CC BY 2.0",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Main_Street_at_night.jpg",
+    "signal": {
+      "id": "signal",
+      "eyebrow": "MECHANIC 01 · THE GAME HAS STATE",
+      "title": "Something changed",
       "text": [
-        "The timetable says the last bus is due in four minutes. It has said four minutes for the last twenty-three.",
-        "Across the road, the town is doing what it always does. Shop lights click off. A delivery van blocks the crosswalk. Someone carries groceries home. The digital sign above you scrolls: SERVICE RUNNING NORMALLY.",
-        "Then the display flickers. For half a second, every route disappears except one: 00 — YOU ARE HERE."
+        "At 11:58, the station display shows the same arrival time it showed ten minutes ago.",
+        "Then one line changes: ROUTE 00 FOUND. A small symbol appears beside it. The rest of the display carries on as if nothing happened.",
+        "You have not moved. The world has not visibly changed. But the game has recorded an event."
       ],
       "choices": [
         {
-          "id": "check_ticket",
-          "label": "Continue",
-          "next": "the_ticket",
+          "id": "inspect",
+          "label": "Inspect the change",
+          "next": "discovery",
           "effects": [
             {
               "type": "discover",
-              "id": "route_zero"
-            }
-          ]
-        }
-      ]
-    },
-    "the_ticket": {
-      "id": "the_ticket",
-      "eyebrow": "FRAME 02 · AN INVALID ROUTE",
-      "title": "A ticket for nowhere",
-      "visualPhase": "fracture",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/A_Street_at_Night.jpg?width=1400",
-      "imageAlt": "A night street seen from an unusual, slightly disorienting perspective.",
-      "imageCredit": "AJ1880 · CC BY-SA 4.0",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:A_Street_at_Night.jpg",
-      "text": [
-        "The ticket machine is still warm. You press the only lit button. It prints a narrow strip of paper, then goes dark.",
-        "ROUTE 00. SERVICE WITHDRAWN. FINAL DESTINATION: THE OLD EXCHANGE.",
-        "You know the Exchange. Everybody does. It has been closed for years. The route was discontinued. The building was sold. The sign is still there because nobody has bothered to take it down.",
-        "On the back, in handwriting that looks hurried: THEY DIDN'T CLOSE IT BECAUSE NOBODY NEEDED IT."
-      ],
-      "choices": [
-        {
-          "id": "follow_route",
-          "label": "Continue",
-          "next": "the_exchange"
-        }
-      ]
-    },
-    "the_exchange": {
-      "id": "the_exchange",
-      "eyebrow": "FRAME 03 · THE OLD EXCHANGE",
-      "title": "A building with the lights on",
-      "visualPhase": "fracture",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abandoned_mall.jpg?width=1400",
-      "imageAlt": "An abandoned commercial interior with a broad, empty public space.",
-      "imageCredit": "3steph14 · CC BY-SA 4.0",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Abandoned_mall.jpg",
-      "text": [
-        "The Old Exchange sits behind a row of dark shopfronts. Its windows are dusty, its noticeboard sun-bleached. A fresh sheet of paper is taped to the door: CLEARANCE — EVERYTHING MUST GO.",
-        "A woman is carrying a box out through a side entrance. She sees the ticket in your hand and stops.",
-        "“You got one too,” she says. “I was beginning to think the machine was only printing them for me.”"
-      ],
-      "choices": [
-        {
-          "id": "meet_mara",
-          "label": "Continue",
-          "next": "mara"
-        }
-      ]
-    },
-    "mara": {
-      "id": "mara",
-      "eyebrow": "FRAME 04 · THE PERSON WHO STAYED",
-      "title": "Mara has forty-seven minutes",
-      "visualPhase": "fracture",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Repair_Caf%C3%A9.JPG?width=1400",
-      "imageAlt": "A repair café where people gather around a table to repair and work on objects.",
-      "imageCredit": "HellasX · CC BY-SA 3.0",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Repair_Caf%C3%A9.JPG",
-      "text": [
-        "Her name is Mara. She used to help run the Exchange when it was a market: repairs on Tuesdays, food on Fridays, music whenever somebody brought an instrument.",
-        "“They say it failed,” she tells you, stacking a box of mismatched mugs. “But the room was booked every week. People kept asking to use it. The lease changed hands, the funding ended, the forms got complicated. Eventually the story became: nobody wanted it.”",
-        "She checks her watch. The clearance crew returns in forty-seven minutes. She is not trying to save the building tonight. She is trying to find out where everything in it can go."
-      ],
-      "choices": [
-        {
-          "id": "look_inside",
-          "label": "Continue",
-          "next": "the_inventory",
-          "effects": [
-            {
-              "type": "discover",
-              "id": "the_exchange"
+              "id": "route_00"
             },
             {
+              "type": "setFlag",
+              "key": "noticed_signal",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "discovery": {
+      "id": "discovery",
+      "eyebrow": "MECHANIC 02 · DISCOVERIES",
+      "title": "The game remembers what you notice",
+      "text": [
+        "A new entry appears in your Discoveries panel: ROUTE 00.",
+        "A discovery is a piece of information your player has found. It is different from a scene you have merely visited. The game can use discoveries to unlock later scenes, choices, and content.",
+        "You can leave this screen and return. The discovery remains part of your player state."
+      ],
+      "choices": [
+        {
+          "id": "continue_to_record",
+          "label": "Continue",
+          "next": "state_record",
+          "effects": [
+            {
               "type": "journal",
-              "text": "A place can be declared unnecessary while the need for it is still there."
+              "text": "I found Route 00. The game recorded the discovery."
             }
           ]
         }
       ]
     },
-    "the_inventory": {
-      "id": "the_inventory",
-      "eyebrow": "FRAME 05 · WHAT IS LEFT",
-      "title": "Nothing here is actually empty",
-      "visualPhase": "fracture",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Abandoned_Mall.jpg?width=1400",
-      "imageAlt": "An abandoned indoor public space, quiet but full of traces of former use.",
-      "imageCredit": "modery · CC BY-SA 2.0",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Abandoned_Mall.jpg",
+    "state_record": {
+      "id": "state_record",
+      "eyebrow": "MECHANIC 03 · FLAGS",
+      "title": "A small change in state",
       "text": [
-        "Inside, the Exchange is not empty. It is full of things waiting for their next use: folding tables, a working kettle, paint, shelves, hand tools, a box of board games, three rolls of fabric.",
-        "Mara shows you a list of people who offered to take things. Some have crossed their names out. Beside others are notes: HAS A VAN. CAN MEND. NEEDS A PLACE TO PRACTICE. WILL COOK.",
-        "“The inventory says what we own,” she says. “It doesn't say what we could do together.”"
+        "A second marker appears: SIGNAL NOTICED.",
+        "Behind the scenes, the game has set a flag. A flag is a true-or-false value attached to your player state. It can remember that you noticed something, accepted a task, met a character, or reached a milestone.",
+        "Flags let the game respond to what has happened instead of treating every player as if they followed the exact same path."
       ],
       "choices": [
         {
-          "id": "see_the_map",
-          "label": "Continue",
-          "next": "the_map",
-          "effects": [
+          "id": "test_flag",
+          "label": "Check what the signal unlocked",
+          "next": "conditional",
+          "when": [
             {
-              "type": "discover",
-              "id": "unused_resources"
+              "flag": "noticed_signal"
             }
           ]
         }
       ]
     },
-    "the_map": {
-      "id": "the_map",
-      "eyebrow": "FRAME 06 · A DIFFERENT KIND OF MAP",
-      "title": "The missing connections",
-      "visualPhase": "possibility",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Community_Garden.jpg?width=1400",
-      "imageAlt": "A community garden with planted beds and shared growing space.",
-      "imageCredit": "Alex Bisset · CC BY-SA 4.0",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Community_Garden.jpg",
+    "conditional": {
+      "id": "conditional",
+      "eyebrow": "MECHANIC 04 · CONDITIONS",
+      "title": "The next scene checks your state",
       "text": [
-        "Mara spreads a hand-drawn map across the table. It is not a map of property lines or roads. It shows people, skills, spare rooms, tools, gardens, rides, ideas, and the places where one person's spare capacity meets another person's need.",
-        "A line stops just short of a name. Another connects a broken radio to someone who knows how to fix it. A third ends at the Exchange, with a question mark.",
-        "You recognize two names. One belongs to the mechanic who lives above the bakery. The other belongs to the woman who always has extra seedlings. They have never met."
+        "This scene appeared because the NOTICED SIGNAL flag is true.",
+        "A condition is a rule that checks player state before showing a choice or opening content. The game can now offer different possibilities based on what you have discovered or done.",
+        "No score was assigned. You simply noticed something, and the game responded."
       ],
       "choices": [
         {
-          "id": "notice_the_gap",
+          "id": "open_journal",
           "label": "Continue",
-          "next": "the_fracture",
+          "next": "journal",
+          "effects": [
+            {
+              "type": "journal",
+              "text": "A flag can unlock content. My choice changed what the game showed me."
+            }
+          ]
+        }
+      ]
+    },
+    "journal": {
+      "id": "journal",
+      "eyebrow": "MECHANIC 05 · JOURNAL",
+      "title": "Your record of the journey",
+      "text": [
+        "Open the Journal panel. Your observations are recorded there, alongside the discoveries tracked by the game.",
+        "The journal is a player-facing record. It can hold clues, decisions, reminders, and fragments of a longer experience. It is not a public feed; it belongs to your local playthrough.",
+        "The game state is more than a score. It is the evolving record of your journey."
+      ],
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Complete the first lesson",
+          "next": "saved",
           "effects": [
             {
               "type": "discover",
-              "id": "the_missing_connections"
+              "id": "game_state"
             },
             {
-              "type": "journal",
-              "text": "The map is not missing places. It is missing connections between people and possibilities."
+              "type": "setFlag",
+              "key": "chapter_one_understood",
+              "value": true
             }
           ]
         }
       ]
     },
-    "the_fracture": {
-      "id": "the_fracture",
-      "eyebrow": "FRAME 07 · SYSTEM NOTICE",
-      "title": "The rules are not the world",
-      "visualPhase": "possibility",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Communal_Gardening.jpg?width=1400",
-      "imageAlt": "People of different ages planting together in a shared garden.",
-      "imageCredit": "d-olwen-dee · CC BY 2.0",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Communal_Gardening.jpg",
+    "saved": {
+      "id": "saved",
+      "eyebrow": "MECHANIC 06 · PERSISTENCE",
+      "title": "The game keeps your place",
       "text": [
-        "A fluorescent light buzzes overhead. The old public-address speaker clicks on by itself.",
-        "“UNAUTHORIZED ACTIVITY. NO APPROVED OPERATOR. NO ACTIVE PROGRAM.”",
-        "Mara looks up. “That's what it says whenever somebody tries to use the room without the right form.” She turns the speaker off at the wall.",
-        "“But listen. The form is not the room. The lease is not the people. The timetable is not the journey.”",
-        "For the first time, the words on the ticket seem less like an invitation and more like a dare."
-      ],
-      "choices": [
-        {
-          "id": "make_a_line",
-          "label": "Continue",
-          "next": "the_opening",
-          "effects": [
-            {
-              "type": "discover",
-              "id": "the_rules_are_not_the_world"
-            }
-          ]
-        }
-      ]
-    },
-    "the_opening": {
-      "id": "the_opening",
-      "eyebrow": "FRAME 08 · END OF CHAPTER ONE",
-      "title": "A new route appears",
-      "visualPhase": "possibility",
-      "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Community_Garden.JPG?width=1400",
-      "imageAlt": "A community garden in São Carlos, Brazil, with cultivated beds and shared growing space.",
-      "imageCredit": "Joshjrowe · CC BY-SA 3.0",
-      "imageSource": "https://commons.wikimedia.org/wiki/File:Community_Garden.JPG",
-      "text": [
-        "By the time you step outside, the clearance crew has arrived. Mara hands the list to three people who have come to collect what they offered to take. Nobody makes a speech. They compare notes, rearrange the boxes, and discover that almost everything has somewhere to go.",
-        "The Exchange will close tonight. That part is real. But the things that made it matter are already moving into other rooms, gardens, workshops, kitchens, and lives.",
-        "Your ticket has changed. The destination is no longer printed. Someone has drawn a small circle around the words YOU ARE HERE.",
-        "A final line appears beneath it: THE WORLD IS NOT FINISHED. YOU ARE ALLOWED TO PARTICIPATE.",
-        "You still think this is a game. For now, that's enough."
+        "Your progress is saved on this device. Close the game and return later: your current scene, discoveries, flags, journal, and earned chapter reward are restored from local storage.",
+        "This is local persistence, not yet an online account or cross-device sync. Those are separate systems that will need to be built.",
+        "You have now used the first layer of the game: state that changes as you play and persists between visits."
       ],
       "choices": []
     }
@@ -230,13 +152,13 @@
     "chapter_balloon": {
       "id": "chapter_balloon",
       "name": "Chapter Balloon · The Glitch",
-      "description": "The first of nine chapter balloons. Collect all nine to redeem one Genesis Balloon — the threshold into the real-world game.",
+      "description": "The first of nine chapter balloons. Collect all nine to redeem one Genesis Balloon — the invitation into the real-world game.",
       "symbol": "🎈"
     }
   },
   "completion": {
     "requiredScenes": [
-      "the_opening"
+      "saved"
     ],
     "artifactId": "chapter_balloon"
   }
