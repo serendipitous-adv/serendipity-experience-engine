@@ -1,130 +1,176 @@
 {
-  "id": "first-glitch",
-  "version": 1,
-  "title": "BREAK THE MATRIX",
-  "subtitle": "A small experiment in possibility",
-  "description": "An introductory experience about noticing assumptions and testing alternatives in the real world.",
-  "startScene": "wake",
+  "id": "genesis-chapter-01",
+  "version": 2,
+  "title": "THE DOOR THAT WASN'T THERE",
+  "subtitle": "Genesis · Chapter One · The Question",
+  "description": "A quiet, strange story about an ordinary evening, a mysterious invitation, and the first glimpse of a world that can be made together.",
+  "campaign": {
+    "id": "genesis",
+    "title": "Genesis",
+    "chapterNumber": 1,
+    "totalChapters": 9
+  },
+  "startScene": "last_bus",
   "scenes": {
-    "wake": {
-      "id": "wake",
-      "eyebrow": "SIGNAL DETECTED",
-      "title": "The routine",
+    "last_bus": {
+      "id": "last_bus",
+      "eyebrow": "FRAME 01 · THE LAST BUS",
+      "title": "A place you pass every day",
       "text": [
-        "You wake to a list of things that apparently need doing. Earn. Spend. Maintain. Repeat.",
-        "None of the tasks is especially strange. That is what makes the pattern difficult to see.",
-        "A quiet line appears at the bottom of the screen: WHO DECIDED THIS WAS THE ONLY WAY?"
+        "The last bus is late. The shelter smells of rain and old paper. Across the road, the town is closing itself for the night: shutters down, lights going out, everyone returning to somewhere private.",
+        "A small envelope is tucked beneath your seat. Your name is not on it. There is no stamp, no address. On the front, in careful handwriting, are four words: YOU HAVE BEEN HERE."
       ],
       "choices": [
-        { "id": "inspect", "label": "Inspect the pattern", "next": "pattern", "effects": [{ "type": "discover", "id": "the_pattern" }, { "type": "journal", "text": "A familiar routine can hide assumptions." }] },
-        { "id": "question", "label": "Ask who wrote the rules", "next": "question", "effects": [{ "type": "setFlag", "key": "questions_rules", "value": true }] },
-        { "id": "ignore", "label": "Get on with the day", "next": "street" }
-      ]
-    },
-    "pattern": {
-      "id": "pattern",
-      "eyebrow": "OBSERVATION",
-      "title": "A pattern is not a law of nature",
-      "text": [
-        "You notice that the routine is held together by countless small agreements: what counts as work, what counts as value, who gets access, what people expect from one another.",
-        "Some agreements are useful. Some are inherited. Some could be changed."
-      ],
-      "choices": [
-        { "id": "continue", "label": "Look outside", "next": "street" },
-        { "id": "write", "label": "Keep this observation", "next": "street", "effects": [{ "type": "journal", "text": "A system can feel inevitable without being inevitable." }] }
-      ]
-    },
-    "question": {
-      "id": "question",
-      "eyebrow": "NO CENTRAL CONTROL ROOM",
-      "title": "The rules are everywhere",
-      "text": [
-        "There is no single machine operator waiting behind a curtain. The pattern is reproduced through ordinary habits, incentives, institutions, and decisions.",
-        "That means there is no single switch. It also means people can experiment with different agreements."
-      ],
-      "choices": [
-        { "id": "continue", "label": "Look outside", "next": "street", "effects": [{ "type": "discover", "id": "shared_agency" }] }
-      ]
-    },
-    "street": {
-      "id": "street",
-      "eyebrow": "THE WORLD IS NOT FINISHED",
-      "title": "A small opening",
-      "text": [
-        "On the street, you see an empty patch of ground. A few wild plants have pushed through the hard soil. Someone has left a handwritten note: WHAT COULD GROW HERE?",
-        "You could keep walking. Or you could test a different kind of answer."
-      ],
-      "actions": [
         {
-          "id": "notice_possibility",
-          "type": "observe",
-          "title": "Notice one unused possibility",
-          "instruction": "Look around wherever you already are. Identify one overlooked resource, space, skill, or opportunity that could be useful to more than one person.",
-          "safeAlternative": "If you are indoors or cannot go outside, think of a shared resource in your neighborhood or online community."
+          "id": "open_envelope",
+          "label": "Continue",
+          "next": "the_note",
+          "effects": [
+            {
+              "type": "discover",
+              "id": "the_envelope"
+            }
+          ]
         }
-      ],
-      "choices": [
-        { "id": "garden", "label": "Imagine a shared garden", "next": "commons", "effects": [{ "type": "discover", "id": "the_commons" }] },
-        { "id": "exchange", "label": "Imagine a place to exchange skills", "next": "commons", "effects": [{ "type": "discover", "id": "mutual_exchange" }] },
-        { "id": "walk", "label": "Keep walking, but remember the question", "next": "ending", "effects": [{ "type": "journal", "text": "What could grow here?" }] }
       ]
     },
-    "commons": {
-      "id": "commons",
-      "eyebrow": "A DIFFERENT AGREEMENT",
-      "title": "The commons",
+    "the_note": {
+      "id": "the_note",
+      "eyebrow": "FRAME 02 · THE NOTE",
+      "title": "A question, not an answer",
       "text": [
-        "A commons is not simply a place with no rules. It is something people care for together, with agreements they can understand and shape.",
-        "A garden, a tool library, a neighborhood meal, a shared map of useful knowledge: small examples can make a different future tangible."
+        "Inside is a single card. It reads: “If this place belongs to everyone who lives here, why does it feel like nobody can change it?”",
+        "You read it twice. The question is irritating in the way a loose thread is irritating. You could pull it, or you could put the card back and forget it."
       ],
-      "actions": [
+      "choices": [
         {
-          "id": "make_small_offer",
-          "type": "contribute",
-          "title": "Make one small offer",
-          "instruction": "Think of one useful thing you could offer to a shared effort: time, knowledge, a tool, a ride, a meal, or simply a question.",
-          "safeAlternative": "You do not need to contact anyone now. Write the offer privately or keep it as an idea."
+          "id": "follow",
+          "label": "Continue",
+          "next": "the_address"
         }
-      ],
-      "choices": [
-        { "id": "gift", "label": "What if value moved through generosity?", "next": "gift" },
-        { "id": "end", "label": "Carry the idea into the world", "next": "ending" }
       ]
     },
-    "gift": {
-      "id": "gift",
-      "eyebrow": "A DIFFERENT KIND OF VALUE",
-      "title": "The gift",
+    "the_address": {
+      "id": "the_address",
+      "eyebrow": "FRAME 03 · THE ADDRESS",
+      "title": "The old market hall",
       "text": [
-        "Not every useful act needs an immediate price or a guaranteed return. A gift can create trust, possibility, and relationships that a transaction alone may not produce.",
-        "This does not mean everything should be free, or that people should be pressured to give. It means generosity is one tool among many for organizing a human world."
+        "On the back of the card is an address. The old market hall. It has been empty for years, its windows boarded and its sign hanging crookedly above the door.",
+        "You know the building. Everyone does. It used to be a place where people brought things to sell, mend, trade, show, and share. Now it is mostly a landmark for giving directions."
       ],
       "choices": [
-        { "id": "finish", "label": "I want to test a small possibility", "next": "ending", "effects": [{ "type": "discover", "id": "the_gift" }] }
+        {
+          "id": "arrive",
+          "label": "Continue",
+          "next": "the_light"
+        }
       ]
     },
-    "ending": {
-      "id": "ending",
-      "eyebrow": "END OF MODULE 01",
-      "title": "The first glitch",
+    "the_light": {
+      "id": "the_light",
+      "eyebrow": "FRAME 04 · AFTER HOURS",
+      "title": "Someone left a light on",
       "text": [
-        "You have not escaped the world. You have noticed that parts of it are made and remade by people.",
-        "The next step does not need to be heroic. Notice something. Offer something. Make something with someone who wants to. Leave room for people to say no.",
-        "The world is not a finished product."
+        "The side door is not locked. You step inside and find a single lamp burning on a long table. A woman in a patched coat is sorting a box of mismatched keys.",
+        "“You're late,” she says, without looking up. Then she smiles. “Only joking. Nobody knows when this begins.”"
+      ],
+      "choices": [
+        {
+          "id": "ask",
+          "label": "Continue",
+          "next": "mara"
+        }
+      ]
+    },
+    "mara": {
+      "id": "mara",
+      "eyebrow": "FRAME 05 · MARA",
+      "title": "The keeper of almost nothing",
+      "text": [
+        "Her name is Mara. She tells you the hall is not hers. The lamp belongs to a neighbor, the table came from a school, and the keys were found in a drawer when the building was cleared.",
+        "“People keep waiting for somebody with enough money, permission, or authority to make this place useful again,” she says. “Meanwhile, the room is here. The people are here. The things we need are scattered all over town.”"
+      ],
+      "choices": [
+        {
+          "id": "look",
+          "label": "Continue",
+          "next": "the_map",
+          "effects": [
+            {
+              "type": "discover",
+              "id": "shared_resources"
+            },
+            {
+              "type": "journal",
+              "text": "The room, the people, and the useful things already exist. They are simply disconnected."
+            }
+          ]
+        }
+      ]
+    },
+    "the_map": {
+      "id": "the_map",
+      "eyebrow": "FRAME 06 · THE MAP",
+      "title": "A map with no roads",
+      "text": [
+        "Mara unrolls a sheet of brown paper. It is covered in names, skills, spare rooms, tools, gardens, half-finished ideas, and small circles drawn around places where people already help one another.",
+        "It is not a map of streets. It is a map of possibility. Some entries are crossed out. Some have question marks. A few are connected by pencil lines that stop halfway, as if someone ran out of time."
+      ],
+      "choices": [
+        {
+          "id": "question_map",
+          "label": "Continue",
+          "next": "the_question"
+        }
+      ]
+    },
+    "the_question": {
+      "id": "the_question",
+      "eyebrow": "FRAME 07 · THE QUESTION",
+      "title": "What if the map could change?",
+      "text": [
+        "“This isn't a plan,” Mara says. “It's a beginning. Nobody here has to agree on what comes next. We try something small, see what happens, and let the people involved shape it.”",
+        "You look again. A vacant room could host a repair table. A spare skill could become a lesson. A garden could feed a shared meal. None of it is guaranteed. All of it is possible.",
+        "“So what is this place?” you ask. Mara slides the card back across the table. “That's the question we're here to find out.”"
+      ],
+      "choices": [
+        {
+          "id": "step_out",
+          "label": "Continue",
+          "next": "the_threshold",
+          "effects": [
+            {
+              "type": "discover",
+              "id": "the_first_patch"
+            }
+          ]
+        }
+      ]
+    },
+    "the_threshold": {
+      "id": "the_threshold",
+      "eyebrow": "FRAME 08 · END OF CHAPTER ONE",
+      "title": "The door is still open",
+      "text": [
+        "Outside, the rain has stopped. The town looks exactly as it did an hour ago. Same buildings. Same dark windows. Same people carrying on with their lives.",
+        "But now you know about the hall, the map, and the people who have begun connecting what already exists. You have not joined anything. You have not promised anything. You have simply seen an opening.",
+        "At the bottom of the card, a final line has appeared: “A different world does not arrive finished. Someone begins.”"
       ],
       "choices": []
     }
   },
   "artifacts": {
-    "assumption": {
-      "id": "assumption",
-      "name": "The Assumption",
-      "description": "A reminder that familiar rules are not necessarily natural laws.",
-      "symbol": "◈"
+    "chapter_balloon": {
+      "id": "chapter_balloon",
+      "name": "Chapter Balloon · The Question",
+      "description": "The first of nine chapter balloons. Collect all nine to redeem one Genesis Balloon.",
+      "symbol": "🎈"
     }
   },
   "completion": {
-    "requiredScenes": ["ending"],
-    "artifactId": "assumption"
+    "requiredScenes": [
+      "the_threshold"
+    ],
+    "artifactId": "chapter_balloon"
   }
 }
