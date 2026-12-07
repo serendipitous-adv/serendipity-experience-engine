@@ -281,3 +281,35 @@ footer span { color: var(--green); padding: 0 7px; }
   .scene-image img { aspect-ratio: 4 / 3; max-height:300px; }
   .scene-image { margin-bottom:24px; }
 }
+
+/* Playable MMORPG viewport */
+.game-frame{margin:22px 0 25px;border:1px solid #548965;border-radius:9px;overflow:hidden;background:#07140d;box-shadow:0 12px 45px #0008}
+.game-hud-top,.game-hud-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 14px;background:linear-gradient(90deg,#10291a,#09170f);font:9px 'DM Mono',monospace;letter-spacing:.1em;color:#a9cbb2}
+.game-hud-top span:first-child{color:#d9f4df}.game-world{height:340px;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#294c39,#10271b 55%,#07130d);isolation:isolate}
+.world-grid{position:absolute;inset:0;background-image:linear-gradient(#8dd9a00b 1px,transparent 1px),linear-gradient(90deg,#8dd9a00b 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.world-art{position:absolute;inset:0}
+.station-roof{position:absolute;left:0;right:0;top:0;height:54px;background:linear-gradient(#172d22,#0b1b12);border-bottom:2px solid #52745a}
+.station-window{position:absolute;left:6%;right:6%;top:58px;height:145px;background:linear-gradient(110deg,#162e25,#31533e 48%,#10271d);border:7px solid #253d2d;box-shadow:inset 0 0 50px #07140c}
+.station-platform{position:absolute;left:-5%;right:-5%;bottom:-45px;height:170px;background:repeating-linear-gradient(90deg,#253b2d 0 50px,#304a36 51px 52px);transform:perspective(240px) rotateX(18deg);border-top:3px solid #7c9b77}
+.station-bench{position:absolute;left:12%;bottom:72px;width:110px;height:9px;background:#8c9b75;box-shadow:0 12px #354d38,8px 35px 0 -3px #87977b,92px 35px 0 -3px #87977b}
+.station-sign{position:absolute;left:7%;top:17px;color:#b9d9c0;font:9px 'DM Mono';letter-spacing:.16em}
+.station-board{position:absolute;right:8%;top:74px;width:min(250px,52%);padding:13px 15px;background:#08110d;border:3px solid #647c65;box-shadow:0 0 28px #8ce4a022;color:#bce4c5;font-family:'DM Mono',monospace}
+.station-board small,.terminal-card small,.state-card small,.journal-card small,.save-card small{display:block;color:#83bd91;font-size:8px;letter-spacing:.14em;margin-bottom:10px}
+.station-board strong{display:block;padding:6px 0;border-top:1px solid #31523a;font-size:11px;font-weight:400}.station-board strong i{float:right;color:#7eaa87;font-size:8px;font-style:normal}
+.station-board .glitch-line{color:#f0d58d;text-shadow:0 0 8px #efce74}.station-board .glitch-line b{font-size:8px;display:block;color:#f0d58d;margin-top:3px}
+.station-person{position:absolute;left:42%;bottom:72px;width:22px;height:54px;background:#18251c;border-radius:10px 10px 3px 3px;box-shadow:0 0 20px #000}
+.station-person:before{content:"";position:absolute;left:4px;top:-18px;width:15px;height:17px;border-radius:50%;background:#b68f6d}
+.station-person:after{content:"";position:absolute;bottom:-15px;left:2px;width:7px;height:17px;background:#101a13;box-shadow:11px 0 #101a13}
+.terminal-card,.state-card,.journal-card,.save-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(330px,78%);padding:23px;background:#08140def;border:1px solid #659b70;box-shadow:0 0 35px #64d77b25;font-family:'DM Mono',monospace}
+.terminal-card>strong,.journal-card>strong,.save-card>strong{display:block;font-size:23px;color:#e2f8e6;letter-spacing:.08em}.terminal-card>span,.journal-card>span,.save-card>span{display:block;margin-top:8px;color:#91c99d;font-size:9px}
+.terminal-bars{display:flex;gap:5px;margin-top:20px}.terminal-bars i{height:4px;flex:1;background:#5acb78}
+.state-card strong{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid #294a32;font-size:11px;color:#c5e5cc}.state-card b{color:#8de6a1}
+.journal-card p{color:#d2e6d6;font:13px 'DM Sans';line-height:1.6}.save-card{text-align:center}.save-icon{font-size:28px;color:#8ee6a1}.save-progress{height:5px;background:#263d2c;margin:18px 0 10px}.save-progress i{display:block;width:78%;height:100%;background:#7ddd94}.save-card>b{font-size:8px;color:#9ee6ac}
+.world-hotspot{position:absolute;z-index:3;border:1px solid #a9e9b6;background:#0a1d11eF;color:#d9f7df;border-radius:5px;padding:9px 11px;min-width:120px;text-align:left;box-shadow:0 0 22px #69e58b55;animation:hotspot-glow 2s infinite}
+.hotspot-1{right:12%;top:53%}.hotspot-2{left:9%;bottom:24%}.world-hotspot strong{display:block;font:10px 'DM Mono';letter-spacing:.04em}.world-hotspot small{display:block;color:#89c99a;font:7px 'DM Mono';margin-top:5px}
+.world-hotspot.activated{opacity:.65;border-color:#79a987;animation:none}.world-hotspot:disabled{cursor:default}.hotspot-pulse{position:absolute;width:7px;height:7px;border-radius:50%;background:#a8ffb9;left:-4px;top:-4px;box-shadow:0 0 12px #a8ffb9}
+@keyframes hotspot-glow{50%{box-shadow:0 0 28px #69e58b88}}
+.world-instruction{position:absolute;left:14px;bottom:12px;color:#a2c8aa;font:8px 'DM Mono';letter-spacing:.12em;z-index:2}
+.game-hud-bottom{min-height:55px}.game-hud-bottom small{display:block;color:#7fa88a;font:8px 'DM Mono';letter-spacing:.12em;margin-bottom:5px}.game-hud-bottom strong{font-size:11px;font-weight:500;color:#e1f3e5}.game-hud-bottom>span{font:8px 'DM Mono';color:#7da889;white-space:nowrap}
+.interaction-hint{padding:12px 15px;margin:0 0 18px;border:1px solid #568d62;background:#112b1a;color:#bce7c6;font:10px 'DM Mono';letter-spacing:.05em;border-radius:5px}
+@media(max-width:600px){.game-world{height:300px}.game-hud-top{font-size:7px;padding:9px}.game-hud-bottom{align-items:flex-start;flex-direction:column}.station-board{right:5%;width:58%;top:68px}.station-person{left:28%}.world-hotspot{min-width:100px;padding:7px}.hotspot-1{right:4%;top:56%}}

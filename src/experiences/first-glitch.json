@@ -1,9 +1,9 @@
 {
   "id": "genesis-chapter-01",
-  "version": 4,
+  "version": 5,
   "title": "THE GLITCH",
   "subtitle": "Genesis · Chapter One · Game State",
-  "description": "A short playable introduction to how the game remembers what happens: discoveries, flags, journal entries, and saved progress.",
+  "description": "A playable introduction to discoveries, flags, journal entries, and saved progress inside an explorable game environment.",
   "campaign": {
     "id": "genesis",
     "title": "Genesis",
@@ -14,27 +14,49 @@
   "scenes": {
     "signal": {
       "id": "signal",
-      "eyebrow": "MECHANIC 01 · THE GAME HAS STATE",
-      "title": "Something changed",
+      "eyebrow": "ZONE 01 · NORTH EXCHANGE STATION",
+      "title": "A signal out of place",
       "text": [
-        "At 11:58, the station display shows the same arrival time it showed ten minutes ago.",
-        "Then one line changes: ROUTE 00 FOUND. A small symbol appears beside it. The rest of the display carries on as if nothing happened.",
-        "You have not moved. The world has not visibly changed. But the game has recorded an event."
+        "The station hums around you. The departures board is ordinary—until one entry catches your eye.",
+        "A route that isn't on the public map is blinking. Move closer and inspect it."
       ],
+      "gameScreen": {
+        "location": "NORTH EXCHANGE / PLATFORM 02",
+        "objective": "Inspect the anomalous route on the departures board",
+        "environment": "station",
+        "hotspots": [
+          {
+            "id": "route_board",
+            "label": "ROUTE 00",
+            "prompt": "The departures board is flashing. Inspect the strange route.",
+            "effects": [
+              {
+                "type": "discover",
+                "id": "route_00"
+              },
+              {
+                "type": "setFlag",
+                "key": "noticed_signal",
+                "value": true
+              }
+            ]
+          }
+        ]
+      },
       "choices": [
         {
-          "id": "inspect",
-          "label": "Inspect the change",
+          "id": "enter_discovery",
+          "label": "Open the discovery log",
           "next": "discovery",
+          "when": [
+            {
+              "flag": "interacted_route_board"
+            }
+          ],
           "effects": [
             {
-              "type": "discover",
-              "id": "route_00"
-            },
-            {
-              "type": "setFlag",
-              "key": "noticed_signal",
-              "value": true
+              "type": "journal",
+              "text": "I found Route 00 on the station departures board."
             }
           ]
         }
@@ -42,22 +64,38 @@
     },
     "discovery": {
       "id": "discovery",
-      "eyebrow": "MECHANIC 02 · DISCOVERIES",
-      "title": "The game remembers what you notice",
+      "eyebrow": "PLAYER MENU · DISCOVERIES",
+      "title": "A new entry in your log",
       "text": [
-        "A new entry appears in your Discoveries panel: ROUTE 00.",
-        "A discovery is a piece of information your player has found. It is different from a scene you have merely visited. The game can use discoveries to unlock later scenes, choices, and content.",
-        "You can leave this screen and return. The discovery remains part of your player state."
+        "The route is now recorded in your Discoveries. It wasn't added because you read about it. You found it.",
+        "Discoveries are persistent facts your character has uncovered. Other parts of the game can check them and respond."
       ],
+      "gameScreen": {
+        "location": "PLAYER MENU / DISCOVERIES",
+        "objective": "Inspect the newly recorded discovery",
+        "environment": "signal-board",
+        "hotspots": [
+          {
+            "id": "discovery_entry",
+            "label": "ROUTE_00 / FOUND",
+            "prompt": "Select the new discovery to inspect its record.",
+            "effects": [
+              {
+                "type": "journal",
+                "text": "Discovery inspected: Route 00 is now part of my player record."
+              }
+            ]
+          }
+        ]
+      },
       "choices": [
         {
           "id": "continue_to_record",
-          "label": "Continue",
+          "label": "Inspect your player state",
           "next": "state_record",
-          "effects": [
+          "when": [
             {
-              "type": "journal",
-              "text": "I found Route 00. The game recorded the discovery."
+              "flag": "interacted_discovery_entry"
             }
           ]
         }
@@ -65,19 +103,39 @@
     },
     "state_record": {
       "id": "state_record",
-      "eyebrow": "MECHANIC 03 · FLAGS",
-      "title": "A small change in state",
+      "eyebrow": "PLAYER MENU · STATE",
+      "title": "Your actions leave a trace",
       "text": [
-        "A second marker appears: SIGNAL NOTICED.",
-        "Behind the scenes, the game has set a flag. A flag is a true-or-false value attached to your player state. It can remember that you noticed something, accepted a task, met a character, or reached a milestone.",
-        "Flags let the game respond to what has happened instead of treating every player as if they followed the exact same path."
+        "A flag records a true-or-false fact about your playthrough. You noticed the signal; the game now knows that happened.",
+        "Flags let future scenes react to your actions instead of treating every player identically."
       ],
+      "gameScreen": {
+        "location": "PLAYER MENU / STATE",
+        "objective": "Inspect the flag set by your discovery",
+        "environment": "player-state",
+        "hotspots": [
+          {
+            "id": "state_flag",
+            "label": "NOTICE_SIGNAL",
+            "prompt": "Inspect the highlighted player-state flag.",
+            "effects": [
+              {
+                "type": "journal",
+                "text": "NOTICE_SIGNAL is true. My action changed the state of the game."
+              }
+            ]
+          }
+        ]
+      },
       "choices": [
         {
           "id": "test_flag",
-          "label": "Check what the signal unlocked",
+          "label": "Use the flag to unlock the next zone",
           "next": "conditional",
           "when": [
+            {
+              "flag": "interacted_state_flag"
+            },
             {
               "flag": "noticed_signal"
             }
@@ -87,50 +145,38 @@
     },
     "conditional": {
       "id": "conditional",
-      "eyebrow": "MECHANIC 04 · CONDITIONS",
-      "title": "The next scene checks your state",
+      "eyebrow": "ZONE UNLOCKED · CONDITIONAL CONTENT",
+      "title": "The world responds",
       "text": [
-        "This scene appeared because the NOTICED SIGNAL flag is true.",
-        "A condition is a rule that checks player state before showing a choice or opening content. The game can now offer different possibilities based on what you have discovered or done.",
-        "No score was assigned. You simply noticed something, and the game responded."
+        "A new zone is available because your player state meets its condition.",
+        "The game checked NOTICE_SIGNAL. It was true, so this content became available. Your action was enough."
       ],
+      "gameScreen": {
+        "location": "NORTH EXCHANGE / FIELD JOURNAL",
+        "objective": "Open your field journal",
+        "environment": "journal",
+        "hotspots": [
+          {
+            "id": "journal_entry",
+            "label": "FIELD NOTE 001",
+            "prompt": "Open the field note created from your discovery.",
+            "effects": [
+              {
+                "type": "journal",
+                "text": "The world can respond to what I notice. A condition unlocked this zone."
+              }
+            ]
+          }
+        ]
+      },
       "choices": [
         {
-          "id": "open_journal",
-          "label": "Continue",
-          "next": "journal",
-          "effects": [
-            {
-              "type": "journal",
-              "text": "A flag can unlock content. My choice changed what the game showed me."
-            }
-          ]
-        }
-      ]
-    },
-    "journal": {
-      "id": "journal",
-      "eyebrow": "MECHANIC 05 · JOURNAL",
-      "title": "Your record of the journey",
-      "text": [
-        "Open the Journal panel. Your observations are recorded there, alongside the discoveries tracked by the game.",
-        "The journal is a player-facing record. It can hold clues, decisions, reminders, and fragments of a longer experience. It is not a public feed; it belongs to your local playthrough.",
-        "The game state is more than a score. It is the evolving record of your journey."
-      ],
-      "choices": [
-        {
-          "id": "finish",
-          "label": "Complete the first lesson",
+          "id": "open_checkpoint",
+          "label": "Continue to your save terminal",
           "next": "saved",
-          "effects": [
+          "when": [
             {
-              "type": "discover",
-              "id": "game_state"
-            },
-            {
-              "type": "setFlag",
-              "key": "chapter_one_understood",
-              "value": true
+              "flag": "interacted_journal_entry"
             }
           ]
         }
@@ -138,12 +184,59 @@
     },
     "saved": {
       "id": "saved",
-      "eyebrow": "MECHANIC 06 · PERSISTENCE",
-      "title": "The game keeps your place",
+      "eyebrow": "CHECKPOINT · LOCAL PERSISTENCE",
+      "title": "Your progress is yours",
       "text": [
-        "Your progress is saved on this device. Close the game and return later: your current scene, discoveries, flags, journal, and earned chapter reward are restored from local storage.",
-        "This is local persistence, not yet an online account or cross-device sync. Those are separate systems that will need to be built.",
-        "You have now used the first layer of the game: state that changes as you play and persists between visits."
+        "The checkpoint terminal is ready. Your current scene, discoveries, flags, journal, and chapter reward can be saved on this device.",
+        "This is local persistence—not an online account or cross-device sync. Those systems are still to be built."
+      ],
+      "gameScreen": {
+        "location": "PLAYER SERVICES / CHECKPOINT",
+        "objective": "Activate the local save checkpoint",
+        "environment": "save-terminal",
+        "hotspots": [
+          {
+            "id": "save_checkpoint",
+            "label": "SAVE CHECKPOINT",
+            "prompt": "Activate the checkpoint to finish the tutorial.",
+            "effects": [
+              {
+                "type": "setFlag",
+                "key": "checkpoint_activated",
+                "value": true
+              },
+              {
+                "type": "discover",
+                "id": "game_state"
+              },
+              {
+                "type": "journal",
+                "text": "Checkpoint activated. My progress is saved on this device."
+              }
+            ]
+          }
+        ]
+      },
+      "choices": [
+        {
+          "id": "finish",
+          "label": "Claim your Chapter Balloon",
+          "next": "claim",
+          "when": [
+            {
+              "flag": "checkpoint_activated"
+            }
+          ]
+        }
+      ]
+    },
+    "claim": {
+      "id": "claim",
+      "eyebrow": "CHAPTER COMPLETE · REWARD UNLOCKED",
+      "title": "The game remembers",
+      "text": [
+        "You changed the game state, and the game remembered. Discoveries, flags, conditions, and local persistence are the first layer of a player-powered world.",
+        "Your first Chapter Balloon is yours. The next chapter introduces the reward and inventory system."
       ],
       "choices": []
     }
@@ -152,13 +245,13 @@
     "chapter_balloon": {
       "id": "chapter_balloon",
       "name": "Chapter Balloon · The Glitch",
-      "description": "The first of nine chapter balloons. Collect all nine to redeem one Genesis Balloon — the invitation into the real-world game.",
+      "description": "The first of nine chapter balloons. Collect all nine to redeem one Genesis Balloon—the invitation into the real-world game.",
       "symbol": "🎈"
     }
   },
   "completion": {
     "requiredScenes": [
-      "saved"
+      "claim"
     ],
     "artifactId": "chapter_balloon"
   }

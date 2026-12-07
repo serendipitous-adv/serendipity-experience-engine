@@ -35,6 +35,17 @@ export class ExperienceRuntime {
     this.persist();
   }
 
+  interact(hotspotId: string): void {
+    const hotspot = this.scene.gameScreen?.hotspots.find(item => item.id === hotspotId);
+    if (!hotspot) throw new Error(`Unknown hotspot: ${hotspotId}`);
+    const flag = `interacted_${hotspotId}`;
+    if (this.state.flags[flag]) return;
+    for (const effect of hotspot.effects ?? []) this.applyEffect(effect);
+    this.state.flags[flag] = true;
+    this.state.journal.push(`Interacted with: ${hotspot.label}`);
+    this.persist();
+  }
+
   completeAction(action: RealWorldAction): void {
     if (!this.state.completedActions.includes(action.id)) {
       this.state.completedActions.push(action.id);

@@ -27,6 +27,24 @@ function sceneImage(scene: { image?: string; imageAlt?: string; imageCredit?: st
   </figure>`;
 }
 
+
+function gameViewport(scene: any, state: any): string {
+  const screen = scene.gameScreen;
+  if (!screen) return sceneImage(scene);
+  const hotspotMarkup = screen.hotspots.map((item: any, i: number) => {
+    const done = !!state.flags[`interacted_${item.id}`];
+    return `<button class="world-hotspot hotspot-${i + 1} ${done ? "activated" : ""}" data-hotspot="${escapeHtml(item.id)}" ${done ? "disabled" : ""}><span class="hotspot-pulse"></span><strong>${escapeHtml(item.label)}</strong><small>${done ? "INTERACTED" : "TAP TO INSPECT"}</small></button>`;
+  }).join("");
+  const env = screen.environment;
+  let artwork = "";
+  if (env === "station") artwork = `<div class="station-roof"></div><div class="station-window"></div><div class="station-platform"></div><div class="station-bench"></div><div class="station-sign">NORTH / EXCHANGE</div><div class="station-board"><small>DEPARTURES · LIVE</small><strong>11:58 <i>ON TIME</i></strong><strong>12:04 <i>ON TIME</i></strong><strong class="glitch-line">00:00 <b>ROUTE 00 FOUND</b></strong><strong>12:19 <i>ON TIME</i></strong></div><div class="station-person"></div>`;
+  else if (env === "signal-board") artwork = `<div class="terminal-card"><small>PLAYER EVENT LOG</small><strong>ROUTE_00</strong><span>DISCOVERY REGISTERED</span><div class="terminal-bars"><i></i><i></i><i></i></div></div>`;
+  else if (env === "player-state") artwork = `<div class="state-card"><small>PLAYER STATE / LOCAL</small><strong>NOTICE_SIGNAL <b>TRUE</b></strong><strong>ROUTE_00 <b>FOUND</b></strong><strong>CHAPTER_01 <b>ACTIVE</b></strong></div>`;
+  else if (env === "journal") artwork = `<div class="journal-card"><small>FIELD JOURNAL</small><strong>OBSERVATION 001</strong><p>The signal changed. I noticed.</p><span>ENTRY SAVED · PRIVATE</span></div>`;
+  else artwork = `<div class="save-card"><div class="save-icon">▣</div><small>LOCAL SAVE TERMINAL</small><strong>PLAYER DATA</strong><span>SYNC STATUS: DEVICE ONLY</span><div class="save-progress"><i></i></div><b>CHECKPOINT READY</b></div>`;
+  return `<section class="game-frame"><div class="game-hud-top"><span>◉ ${escapeHtml(screen.location)}</span><span>GENESIS / 01</span><span>◇ ${state.discoveries.length} DISCOVERIES</span></div><div class="game-world env-${env}"><div class="world-art">${artwork}</div><div class="world-grid"></div>${hotspotMarkup}<div class="world-instruction">SELECT AN OBJECT TO INTERACT</div></div><div class="game-hud-bottom"><div><small>ACTIVE OBJECTIVE</small><strong>${escapeHtml(screen.objective)}</strong></div><span>● LOCAL SESSION</span></div></section>`;
+}
+
 export function render(
   root: HTMLElement,
   runtime: ExperienceRuntime,
@@ -55,8 +73,9 @@ export function render(
         <div class="story-progress"><span>CHAPTER ${String(chapterNumber).padStart(2,"0")} OF 09</span><span>${state.visitedScenes.length} FRAMES DISCOVERED</span></div>
         <div class="story-progress-track"><span style="width:${Math.min(100, state.visitedScenes.length / Object.keys(runtime.package.scenes).length * 100)}%"></span></div>
         ${scene.eyebrow ? `<div class="eyebrow">${escapeHtml(scene.eyebrow)}</div>` : ""}
-        ${sceneImage(scene)}
+        ${gameViewport(scene, state)}
         ${scene.title ? `<h1>${escapeHtml(scene.title)}</h1>` : ""}
+        ${scene.gameScreen && !scene.gameScreen.hotspots.every((x: any) => state.flags[`interacted_${x.id}`]) ? `<div class="interaction-hint">YOUR MOVE: ${escapeHtml(scene.gameScreen.hotspots.find((x: any) => !state.flags[`interacted_${x.id}`])?.prompt ?? "Inspect the highlighted object.")}</div>` : ""}
         <div class="narrative">${scene.text.map(p => `<p>${escapeHtml(p)}</p>`).join("")}</div>
         ${(scene.actions ?? []).map(action => actionCard(action, state.completedActions.includes(action.id))).join("")}
         <div class="choices">
@@ -84,6 +103,9 @@ export function render(
     <footer>PLAY AT YOUR OWN PACE <span>·</span> PROGRESS SAVED LOCALLY</footer>
   `;
 
+  root.querySelectorAll<HTMLButtonElement>("[data-hotspot]").forEach(button => {
+    button.addEventListener("click", () => { runtime.interact(button.dataset.hotspot!); render(root, runtime, onOpenStudio, onOpenCatalog); });
+  });
   root.querySelectorAll<HTMLButtonElement>("[data-choice]").forEach(button => {
     button.addEventListener("click", () => {
       runtime.choose(button.dataset.choice!);
