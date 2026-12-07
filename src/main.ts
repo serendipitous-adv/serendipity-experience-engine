@@ -20,7 +20,40 @@ if (errors.length) {
   const showCatalog = () => renderCatalog(root, runtime, showPlay, showStudio);
   const showPlay = () => render(root, runtime, showStudio, showCatalog);
   showStudio = () => renderStudio(root, pkg, showPlay);
-  showCatalog();
+  showHome();
+}
+
+
+function showHome() {
+  const state = runtime.state;
+  const routeNames: Record<string,string> = {home:"Home",map:"Map",messages:"Messages",seeds:"Seeds",quests:"Quests",guilds:"Guilds",stories:"Stories",profile:"Profile"};
+  let route = "home";
+  const draw = () => {
+    const nav = ["home","map","quests","messages","profile"].map(id => '<button data-route="' + id + '" class="' + (route===id?"active":"") + '"><span>' + ({home:"⌂",map:"⌖",quests:"◇",messages:"✉",profile:"◉"} as Record<string,string>)[id] + '</span>' + routeNames[id] + '</button>').join("");
+    let body = "";
+    if (route === "home") {
+      body = '<section class="home-welcome"><div><div class="world-eyebrow">YOUR PLACE IN THE NETWORK</div><h1>Welcome home.</h1><p>A world is taking shape. Find your place in it.</p></div><div class="home-orbit"><span>S<span>·</span>N</span></div></section>' +
+      '<section class="home-patch-card"><div class="patch-art"><span>⌖</span><small>A WORLD OF POSSIBILITIES</small></div><div><div class="world-eyebrow">YOUR WORLD</div><h2>Your Patch is waiting.</h2><p>Your home in the network will grow from the places and people you connect with.</p><button data-route="map">Explore the map →</button></div></section>' +
+      '<div class="home-section-heading"><div class="world-eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Your journey</h2></div><section class="journey-card"><div><div class="world-eyebrow">GENESIS · CHAPTER 01</div><h3>The Glitch</h3><p>' + (state.completed?"Your first Chapter Balloon is earned.":"Something is out of place. Follow the signal and discover how this world remembers.") + '</p></div><button id="play-chapter">' + (state.completed?"Replay":"Continue") + ' →</button></section>' +
+      '<div class="home-section-heading"><div class="world-eyebrow">YOUR WORLD, YOUR PEOPLE</div><h2>Find your way around</h2></div><section class="world-module-grid">' +
+      ["map","messages","seeds","quests","guilds","stories","profile"].map(id => '<button class="world-module" data-route="' + id + '"><span>' + ({map:"⌖",messages:"✉",seeds:"✳",quests:"◇",guilds:"⚑",stories:"▤",profile:"◉"} as Record<string,string>)[id] + '</span><strong>' + routeNames[id] + '</strong><small>' + ({map:"Explore places and Patches",messages:"Conversations and invitations",seeds:"Beginnings waiting to take root",quests:"Things you can do",guilds:"People organizing together",stories:"The memory of this world",profile:"Your identity and journey"} as Record<string,string>)[id] + '</small></button>').join("") + '</section>';
+    } else if (route === "map") {
+      body = '<div class="section-heading"><div class="world-eyebrow">EXPLORE</div><h1>The Map</h1><p>Every Patch begins somewhere. The world map will connect places, people, quests, and shared resources.</p></div><section class="map-placeholder"><div class="map-pin">⌖</div><span class="map-label">YOUR WORLD</span><div class="map-legend">PLACES · QUESTS · PATCHES</div></section><p class="feature-note">The map is a foundation, not a live location tracker. Connected Patches and map data are not available yet. No location is being collected in this preview.</p>';
+    } else if (route === "quests") {
+      body = '<div class="section-heading"><div class="world-eyebrow">TAKE PART</div><h1>Quests</h1><p>Possibilities become real when someone acts on them.</p></div><section class="journey-card"><div class="world-eyebrow">AVAILABLE EXPERIENCE · GENESIS 01</div><h2>The Glitch</h2><p>Discover the first mechanic of a player-powered world.</p><button id="play-chapter">Enter experience →</button></section><p class="feature-note">The remaining eight Genesis mechanics are in development.</p>';
+    } else if (route === "stories") {
+      body = '<div class="section-heading"><div class="world-eyebrow">THE LIVING MEMORY</div><h1>Stories</h1><p>A world is made of what happens in it — and what people remember.</p></div><section class="feature-panel"><h2>Your field journal</h2>' + (state.journal.length?state.journal.slice().reverse().map(x=>'<p>◇ '+escapeText(x)+'</p>').join(""):'<p>Your story starts here. Discoveries and observations will appear as you explore.</p>') + '</section>';
+    } else if (route === "profile") {
+      body = '<div class="section-heading"><div class="world-eyebrow">YOUR PRESENCE</div><h1>Profile</h1><p>Your identity is more than a username. It is the trail of things you discover, make, and contribute.</p></div><section class="feature-panel"><div class="profile-name">✳ &nbsp; Wanderer</div><p>Anonymous local session · This device</p><div class="profile-stats"><div><strong>'+state.discoveries.length+'</strong><small>Discoveries</small></div><div><strong>'+state.visitedScenes.length+'</strong><small>Scenes visited</small></div><div><strong>'+state.earnedArtifacts.length+'</strong><small>Artifacts</small></div></div><p>Account creation and cross-device identity are not connected yet.</p></section>';
+    } else {
+      const copy: Record<string,string> = {messages:"Conversations, invitations, and exchanges connect people across the network.",seeds:"A seed is a beginning: a person, idea, project, place, or initiative that can take root.",guilds:"Voluntary groups organizing around a shared purpose, interest, place, or mission."};
+      body = '<div class="section-heading"><div class="world-eyebrow">A PART OF YOUR WORLD</div><h1>'+routeNames[route]+'</h1><p>'+copy[route]+'</p></div><section class="feature-panel"><div class="feature-symbol">'+({messages:"✉",seeds:"✳",guilds:"⚑"} as Record<string,string>)[route]+'</div><h2>'+({messages:"Connection is the beginning.",seeds:"Every great thing starts somewhere.",guilds:"Better things happen together."} as Record<string,string>)[route]+'</h2><p>'+({messages:"Messaging will connect players directly and through their Patches, guilds, and quests.",seeds:"Seeds will let participants create, claim, gift, and develop beginnings across the network.",guilds:"Guilds will give groups tools to organize, create quests, and steward shared resources."} as Record<string,string>)[route]+'</p><small>FOUNDATION PLANNED · NOT YET CONNECTED</small></section><button data-route="home">← Return home</button>';
+    }
+    root.innerHTML = '<header class="world-header"><button class="world-brand" data-route="home"><b>S·N</b><span>SERENDIPITY NETWORK</span></button><span class="session-indicator">● LOCAL SESSION</span></header><main class="world-shell">' + body + '</main><nav class="world-nav">' + nav + '</nav>';
+    root.querySelectorAll<HTMLElement>("[data-route]").forEach(el=>el.addEventListener("click",()=>{route=el.dataset.route||"home";draw();}));
+    root.querySelector("#play-chapter")?.addEventListener("click",onPlay);
+  };
+  draw();
 }
 
 function renderCatalog(
