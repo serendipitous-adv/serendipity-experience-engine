@@ -1,4 +1,5 @@
-import type { ExperiencePackage, Choice } from "../types";
+import type { ExperiencePackage, Choice, RealWorldAction, Artifact } from "../types";
+import { validatePackage } from "../engine/validate";
 
 const esc = (value: string) => value.replace(/[&<>"']/g, char => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
@@ -62,7 +63,7 @@ export function renderStudio(
       <div class="studio-shell">
         <header class="studio-header">
           <div><div class="studio-kicker">SERENDIPITY NETWORK / AUTHORING STUDIO</div><h1>Experience editor</h1></div>
-          <div class="studio-header-actions"><button class="studio-button ghost" id="studio-play">← Play experience</button><button class="studio-button primary" id="studio-export">Export JSON ↓</button></div>
+          <div class="studio-header-actions"><button class="studio-button ghost" id="studio-play">← Play</button><button class="studio-button ghost" id="studio-new">New</button><button class="studio-button ghost" id="studio-import">Import</button><input id="studio-import-file" type="file" accept="application/json,.json" hidden /><button class="studio-button primary" id="studio-export">Export JSON ↓</button></div>
         </header>
         <div class="studio-meta">
           <label><span>EXPERIENCE TITLE</span><input id="package-title" value="${esc(pkg.title)}" /></label>
@@ -83,7 +84,7 @@ export function renderStudio(
             <label class="studio-field"><span>NARRATIVE TEXT · ONE PARAGRAPH PER LINE</span><textarea id="scene-text" rows="8">${esc(current.text.join("\n\n"))}</textarea></label>
             <div class="studio-section-heading"><div><span class="studio-kicker">PLAYER DECISIONS</span><h3>Choices</h3></div><button class="studio-add" id="studio-add-choice">+ Choice</button></div>
             <div class="studio-choices">${choiceRows || '<p class="studio-empty">No choices yet. This scene is an ending unless you add a path.</p>'}</div>
-            <div class="studio-editor-foot"><span>Changes update the preview as you edit.</span><button class="studio-button primary" id="studio-save">Save draft</button></div>
+            <div class="studio-section-heading"><div><span class="studio-kicker">REAL-WORLD MECHANICS</span><h3>Player actions</h3></div><button class="studio-add" id="studio-add-action">+ Action</button></div>\n            <div class="studio-actions">${(current.actions ?? []).map((action, index) => `<div class="studio-action-row"><label><span>ACTION TITLE</span><input data-action-title="${index}" value="${esc(action.title)}" /></label><label><span>TYPE</span><select data-action-type="${index}">${["reflection","observe","create","connect","contribute"].map(type => `<option value="${type}" ${action.type === type ? "selected" : ""}>${type}</option>`).join("")}</select></label><label><span>INSTRUCTION</span><textarea data-action-instruction="${index}" rows="3">${esc(action.instruction)}</textarea></label><button class="studio-remove" data-remove-action="${index}" aria-label="Remove action">×</button></div>`).join("") || `<p class="studio-empty">No real-world actions in this scene.</p>`}</div>\n            <div class="studio-section-heading"><div><span class="studio-kicker">COLLECTIBLES</span><h3>Artifacts and rewards</h3></div><button class="studio-add" id="studio-add-artifact">+ Artifact</button></div>\n            <div class="studio-artifacts">${Object.values(pkg.artifacts ?? {}).map((artifact, index) => `<div class="studio-artifact-row"><label><span>ID</span><input data-artifact-id="${index}" value="${esc(artifact.id)}" /></label><label><span>NAME</span><input data-artifact-name="${index}" value="${esc(artifact.name)}" /></label><label><span>SYMBOL</span><input data-artifact-symbol="${index}" value="${esc(artifact.symbol ?? "◈")}" /></label><label><span>DESCRIPTION</span><textarea data-artifact-description="${index}" rows="2">${esc(artifact.description)}</textarea></label><button class="studio-remove" data-remove-artifact="${index}" aria-label="Remove artifact">×</button></div>`).join("") || `<p class="studio-empty">No artifacts defined yet.</p>`}</div>\n            <div class="studio-section-heading"><div><span class="studio-kicker">COMPLETION</span><h3>Completion reward</h3></div></div>\n            <label class="studio-field"><span>ARTIFACT AWARDED WHEN COMPLETE</span><select id="completion-artifact"><option value="">No completion artifact</option>${Object.values(pkg.artifacts ?? {}).map(a => `<option value="${esc(a.id)}" ${pkg.completion?.artifactId === a.id ? "selected" : ""}>${esc(a.name)}</option>`).join("")}</select></label>\n            <div class="studio-editor-foot"><span>Validate, save locally, or export a portable package.</span><button class="studio-button primary" id="studio-save">Save draft</button></div>
           </section>
           <aside class="studio-panel preview-panel">
             <div class="studio-kicker">LIVE PREVIEW</div><h2>Player view</h2>
@@ -100,7 +101,7 @@ export function renderStudio(
         <footer class="studio-footer">CONTENT IS DATA. THE ENGINE DOES THE REST.</footer>
       </div>`;
 
-    root.querySelector<HTMLButtonElement>("#studio-play")?.addEventListener("click", onPlay);
+    root.querySelector<HTMLButtonElement>("#studio-play")?.addEventListener("click", onPlay);\n    root.querySelector<HTMLButtonElement>("#studio-new")?.addEventListener("click", () => {\n      if (!confirm("Start a new experience? Export or save your current draft first.")) return;\n      const fresh: ExperiencePackage = { id: "new-experience", version: 1, title: "New experience", subtitle: "A new possibility", description: "", startScene: "start", scenes: { start: { id: "start", eyebrow: "BEGIN", title: "The beginning", text: ["Write your opening here."], choices: [] } }, artifacts: {} };\n      Object.keys(pkg).forEach(key => delete (pkg as unknown as Record<string, unknown>)[key]);\n      Object.assign(pkg, fresh); selectedId = "start"; persist(); render();\n    });\n    root.querySelector<HTMLButtonElement>("#studio-import")?.addEventListener("click", () => root.querySelector<HTMLInputElement>("#studio-import-file")?.click());\n    root.querySelector<HTMLInputElement>("#studio-import-file")?.addEventListener("change", async event => {\n      const file = (event.target as HTMLInputElement).files?.[0]; if (!file) return;\n      try { const imported = JSON.parse(await file.text()) as ExperiencePackage; const errors = validatePackage(imported); if (errors.length) throw new Error(errors.join(" "));\n        Object.keys(pkg).forEach(key => delete (pkg as unknown as Record<string, unknown>)[key]); Object.assign(pkg, imported); selectedId = pkg.startScene; persist(); render();\n      } catch (error) { alert(`Could not import package: ${error instanceof Error ? error.message : "Invalid JSON"}`); }\n    });
     root.querySelector<HTMLButtonElement>("#studio-save")?.addEventListener("click", () => {
       syncFields();
       persist();
@@ -109,7 +110,7 @@ export function renderStudio(
     root.querySelector<HTMLButtonElement>("#studio-export")?.addEventListener("click", () => {
       syncFields();
       persist();
-      const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" });
+      const errors = validatePackage(pkg);\n      if (errors.length) { notice = `Cannot export: ${errors.join(" ")}`; updateStatus(); alert(notice); return; }\n      const blob = new Blob([JSON.stringify(pkg, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -134,7 +135,7 @@ export function renderStudio(
       persist();
       render();
     });
-    root.querySelector<HTMLButtonElement>("#studio-add-choice")?.addEventListener("click", () => {
+    root.querySelector<HTMLButtonElement>("#studio-add-action")?.addEventListener("click", () => {\n      syncFields(); const actions = pkg.scenes[selectedId].actions ?? (pkg.scenes[selectedId].actions = []);\n      const action: RealWorldAction = { id: uniqueId("action"), type: "reflection", title: "New action", instruction: "Describe a safe, optional action." }; actions.push(action); persist(); render();\n    });\n    root.querySelectorAll<HTMLButtonElement>("[data-remove-action]").forEach(button => button.addEventListener("click", () => { syncFields(); pkg.scenes[selectedId].actions?.splice(Number(button.dataset.removeAction), 1); persist(); render(); }));\n    root.querySelector<HTMLButtonElement>("#studio-add-artifact")?.addEventListener("click", () => {\n      syncFields(); pkg.artifacts ??= {}; const id = uniqueId("artifact"); const artifact: Artifact = { id, name: "New artifact", description: "Describe what this collectible represents.", symbol: "◈" }; pkg.artifacts[id] = artifact; persist(); render();\n    });\n    root.querySelectorAll<HTMLButtonElement>("[data-remove-artifact]").forEach(button => button.addEventListener("click", () => { syncFields(); const artifact = Object.values(pkg.artifacts ?? {})[Number(button.dataset.removeArtifact)]; if (artifact) delete pkg.artifacts?.[artifact.id]; persist(); render(); }));\n    root.querySelector<HTMLButtonElement>("#studio-add-choice")?.addEventListener("click", () => {
       syncFields();
       const choice: Choice = { id: uniqueId("choice"), label: "New choice", next: pkg.startScene };
       pkg.scenes[selectedId].choices.push(choice);
@@ -168,7 +169,7 @@ export function renderStudio(
         updatePreview();
       });
     });
-    root.querySelectorAll<HTMLSelectElement>("[data-choice-target]").forEach(select => {
+    root.querySelectorAll<HTMLInputElement>("[data-action-title]").forEach(input => input.addEventListener("input", () => { syncFields(); }));\n    root.querySelectorAll<HTMLTextAreaElement>("[data-action-instruction]").forEach(input => input.addEventListener("input", () => { syncFields(); }));\n    root.querySelectorAll<HTMLSelectElement>("[data-action-type]").forEach(input => input.addEventListener("change", () => { syncFields(); }));\n    root.querySelectorAll<HTMLInputElement>("[data-artifact-id], [data-artifact-name], [data-artifact-symbol]").forEach(input => input.addEventListener("input", () => { syncFields(); }));\n    root.querySelectorAll<HTMLTextAreaElement>("[data-artifact-description]").forEach(input => input.addEventListener("input", () => { syncFields(); }));\n    root.querySelectorAll<HTMLSelectElement>("[data-choice-target]").forEach(select => {
       select.value = current.choices[Number(select.dataset.choiceTarget)]?.next ?? pkg.startScene;
       select.addEventListener("change", () => {
         syncFields();
@@ -188,7 +189,7 @@ export function renderStudio(
     if (eyebrow) scene.eyebrow = eyebrow.value;
     if (text) scene.text = text.value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean);
     if (packageTitle) pkg.title = packageTitle.value;
-    if (packageSubtitle) pkg.subtitle = packageSubtitle.value;
+    if (packageSubtitle) pkg.subtitle = packageSubtitle.value;\n    const enabled = root.querySelector<HTMLInputElement>("#campaign-enabled")?.checked;\n    if (enabled) pkg.campaign = { id: root.querySelector<HTMLInputElement>("#campaign-id")?.value.trim() || "campaign", title: root.querySelector<HTMLInputElement>("#campaign-title")?.value.trim() || "Campaign", chapterNumber: Number(root.querySelector<HTMLInputElement>("#campaign-number")?.value || 1), totalChapters: Number(root.querySelector<HTMLInputElement>("#campaign-total")?.value || 1), previousPackageId: root.querySelector<HTMLInputElement>("#campaign-previous")?.value.trim() || undefined }; else delete pkg.campaign;\n    const completionArtifact = root.querySelector<HTMLSelectElement>("#completion-artifact")?.value;\n    pkg.completion ??= {}; if (completionArtifact) pkg.completion.artifactId = completionArtifact; else delete pkg.completion.artifactId;
     root.querySelectorAll<HTMLInputElement>("[data-choice-label]").forEach(input => {
       const choice = scene.choices[Number(input.dataset.choiceLabel)];
       if (choice) choice.label = input.value;
