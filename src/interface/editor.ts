@@ -102,13 +102,15 @@ export function renderStudio(
       </div>`;
 
     root.querySelector<HTMLButtonElement>("#studio-play")?.addEventListener("click", onPlay);
-    root.querySelector<HTMLButtonElement>("#studio-new")?.addEventListener("click", () => {\n      if (!confirm("Start a new experience? Export or save your current draft first.")) return;
+    root.querySelector<HTMLButtonElement>("#studio-new")?.addEventListener("click", () => {
+      if (!confirm("Start a new experience? Export or save your current draft first.")) return;
       const fresh: ExperiencePackage = { id: "new-experience", version: 1, title: "New experience", subtitle: "A new possibility", description: "", startScene: "start", scenes: { start: { id: "start", eyebrow: "BEGIN", title: "The beginning", text: ["Write your opening here."], choices: [] } }, artifacts: {} };
       Object.keys(pkg).forEach(key => delete (pkg as unknown as Record<string, unknown>)[key]);
       Object.assign(pkg, fresh); selectedId = "start"; persist(); render();
     });
     root.querySelector<HTMLButtonElement>("#studio-import")?.addEventListener("click", () => root.querySelector<HTMLInputElement>("#studio-import-file")?.click());
-    root.querySelector<HTMLInputElement>("#studio-import-file")?.addEventListener("change", async event => {\n      const file = (event.target as HTMLInputElement).files?.[0]; if (!file) return;
+    root.querySelector<HTMLInputElement>("#studio-import-file")?.addEventListener("change", async event => {
+      const file = (event.target as HTMLInputElement).files?.[0]; if (!file) return;
       try { const imported = JSON.parse(await file.text()) as ExperiencePackage; const errors = validatePackage(imported); if (errors.length) throw new Error(errors.join(" "));
         Object.keys(pkg).forEach(key => delete (pkg as unknown as Record<string, unknown>)[key]); Object.assign(pkg, imported); selectedId = pkg.startScene; persist(); render();
       } catch (error) { alert(`Could not import package: ${error instanceof Error ? error.message : "Invalid JSON"}`); }
@@ -148,11 +150,13 @@ export function renderStudio(
       persist();
       render();
     });
-    root.querySelector<HTMLButtonElement>("#studio-add-action")?.addEventListener("click", () => {\n      syncFields(); const actions = pkg.scenes[selectedId].actions ?? (pkg.scenes[selectedId].actions = []);
+    root.querySelector<HTMLButtonElement>("#studio-add-action")?.addEventListener("click", () => {
+      syncFields(); const actions = pkg.scenes[selectedId].actions ?? (pkg.scenes[selectedId].actions = []);
       const action: RealWorldAction = { id: uniqueId("action"), type: "reflection", title: "New action", instruction: "Describe a safe, optional action." }; actions.push(action); persist(); render();
     });
     root.querySelectorAll<HTMLButtonElement>("[data-remove-action]").forEach(button => button.addEventListener("click", () => { syncFields(); pkg.scenes[selectedId].actions?.splice(Number(button.dataset.removeAction), 1); persist(); render(); }));
-    root.querySelector<HTMLButtonElement>("#studio-add-artifact")?.addEventListener("click", () => {\n      syncFields(); pkg.artifacts ??= {}; const id = uniqueId("artifact"); const artifact: Artifact = { id, name: "New artifact", description: "Describe what this collectible represents.", symbol: "◈" }; pkg.artifacts[id] = artifact; persist(); render();
+    root.querySelector<HTMLButtonElement>("#studio-add-artifact")?.addEventListener("click", () => {
+      syncFields(); pkg.artifacts ??= {}; const id = uniqueId("artifact"); const artifact: Artifact = { id, name: "New artifact", description: "Describe what this collectible represents.", symbol: "◈" }; pkg.artifacts[id] = artifact; persist(); render();
     });
     root.querySelectorAll<HTMLButtonElement>("[data-remove-artifact]").forEach(button => button.addEventListener("click", () => { syncFields(); const artifact = Object.values(pkg.artifacts ?? {})[Number(button.dataset.removeArtifact)]; if (artifact) delete pkg.artifacts?.[artifact.id]; persist(); render(); }));
     root.querySelector<HTMLButtonElement>("#studio-add-choice")?.addEventListener("click", () => {
