@@ -237,3 +237,47 @@ footer span { color: var(--green); padding: 0 7px; }
   .chapter-copy strong { font-size:13px; }
   .story-progress { font-size:7px; }
 }
+
+
+/* Matrix awakening: the interface gradually moves from ordinary to porous */
+.catalog-topbar { background: rgba(5, 12, 8, .76); backdrop-filter: blur(12px); }
+.catalog-intro {
+  position: relative; isolation: isolate; padding: clamp(28px, 5vw, 54px);
+  min-height: 410px; display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden; border: 1px solid rgba(157,207,171,.18); border-radius: 10px;
+  background: linear-gradient(90deg, rgba(4,12,7,.94) 0%, rgba(4,12,7,.76) 55%, rgba(4,12,7,.18) 100%), linear-gradient(0deg, rgba(4,12,7,.45), transparent 55%), url("https://commons.wikimedia.org/wiki/Special:FilePath/City_street_at_night.jpg?width=1800") center 48% / cover;
+}
+.catalog-intro .eyebrow { color: #9ce6ad; }
+.catalog-intro h1 { max-width: 650px; text-shadow: 0 3px 28px rgba(0,0,0,.65); }
+.catalog-intro > p { color: #d2e0d5; max-width: 470px; }
+.catalog-signal { display:flex; align-items:center; gap:9px; color:#9ab4a0; font:9px 'DM Mono',monospace; letter-spacing:.1em; margin-top:12px; }
+.signal-dot { width:7px; height:7px; border-radius:50%; background:#8be3a0; box-shadow:0 0 12px #72db91; }
+.catalog-intro .campaign-progress { margin-top:25px; }
+.chapter-index { padding-bottom: 4px; }
+.chapter-link.available { position:relative; overflow:hidden; background:linear-gradient(100deg,rgba(43,101,56,.32),rgba(17,38,25,.48)), url("https://commons.wikimedia.org/wiki/Special:FilePath/A_Street_at_Night.jpg?width=1000") center 46% / cover; }
+.chapter-link.available::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(4,13,7,.7),rgba(4,13,7,.1)); }
+.chapter-link.available > * { position:relative; z-index:1; }
+.chapter-link.locked { border-bottom:1px solid rgba(157,207,171,.08); }
+.scene-image { margin: 0 0 30px; position:relative; overflow:hidden; border-radius:8px; border:1px solid rgba(157,207,171,.18); background:#0b170e; }
+.scene-image img { display:block; width:100%; max-height:390px; aspect-ratio: 16 / 9; object-fit:cover; filter:saturate(.72) contrast(1.04); }
+.scene-image figcaption { padding:8px 11px; color:#718a78; background:rgba(5,14,8,.88); font:9px 'DM Mono',monospace; letter-spacing:.025em; }
+.scene-image figcaption a { color:#91bd9a; text-decoration:underline; text-underline-offset:3px; }
+.phase-ordinary .scene-image img { filter:saturate(.52) contrast(1.02); }
+.phase-fracture .scene-image { box-shadow:0 0 32px rgba(116,210,139,.09); }
+.phase-fracture .scene-image img { filter:saturate(.68) contrast(1.12); }
+.phase-fracture .story { position:relative; }
+.phase-fracture .story::before { content:""; position:absolute; top:0; left:-18px; width:2px; height:100%; background:linear-gradient(transparent,rgba(114,219,145,.35),transparent); }
+.phase-possibility .scene-image { border-color:rgba(114,219,145,.34); box-shadow:0 12px 48px rgba(47,117,65,.13); }
+.phase-possibility .scene-image img { filter:saturate(.9) contrast(1.02); }
+.phase-possibility .side-panel { background:linear-gradient(145deg,rgba(24,55,34,.82),rgba(10,24,14,.88)); }
+.phase-possibility .choice { border-color:rgba(114,219,145,.38); }
+.narrative { max-width:680px; }
+.narrative p { text-wrap:pretty; }
+.story-progress-track span { background:linear-gradient(90deg,#6dba7e,#a5efb5); }
+.genesis-note { background:linear-gradient(120deg,rgba(20,49,29,.78),rgba(7,18,10,.8)); }
+@media (max-width:600px) {
+  .catalog-intro { min-height:390px; padding:24px 20px; background-position:58% center; }
+  .catalog-intro h1 { font-size:clamp(42px,12vw,64px); }
+  .scene-image img { aspect-ratio: 4 / 3; max-height:300px; }
+  .scene-image { margin-bottom:24px; }
+}

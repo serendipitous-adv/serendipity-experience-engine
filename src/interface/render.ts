@@ -16,6 +16,17 @@ function actionCard(action: RealWorldAction, done: boolean): string {
   </section>`;
 }
 
+function sceneImage(scene: { image?: string; imageAlt?: string; imageCredit?: string; imageSource?: string; visualPhase?: string }): string {
+  if (!scene.image) return "";
+  const credit = scene.imageCredit
+    ? `<figcaption>${escapeHtml(scene.imageCredit)}${scene.imageSource ? ` · <a href="${escapeHtml(scene.imageSource)}" target="_blank" rel="noreferrer">Source &amp; license</a>` : ""}</figcaption>`
+    : "";
+  return `<figure class="scene-image phase-${escapeHtml(scene.visualPhase ?? "ordinary")}">
+    <img src="${escapeHtml(scene.image)}" alt="${escapeHtml(scene.imageAlt ?? "")}" loading="eager" />
+    ${credit}
+  </figure>`;
+}
+
 export function render(
   root: HTMLElement,
   runtime: ExperienceRuntime,
@@ -38,15 +49,15 @@ export function render(
       <div class="topbar-title">SERENDIPITY NETWORK <span>GENESIS · CHAPTER ${String(chapterNumber).padStart(2,"0")}</span></div>
       <div class="play-header-actions"><button class="quiet" id="chapter-index">Chapters</button><button class="quiet" id="open-studio">Studio ↗</button><button class="quiet" id="reset">Restart</button></div>
     </header>
-    <main class="layout">
+    <main class="layout phase-${escapeHtml(scene.visualPhase ?? "ordinary")}">
       <section class="story">
         <div class="package-label">${escapeHtml(runtime.package.title)} <span> / ${escapeHtml(runtime.package.subtitle)}</span></div>
         <div class="story-progress"><span>CHAPTER ${String(chapterNumber).padStart(2,"0")} OF 09</span><span>${state.visitedScenes.length} FRAMES DISCOVERED</span></div>
         <div class="story-progress-track"><span style="width:${Math.min(100, state.visitedScenes.length / Object.keys(runtime.package.scenes).length * 100)}%"></span></div>
         ${scene.eyebrow ? `<div class="eyebrow">${escapeHtml(scene.eyebrow)}</div>` : ""}
+        ${sceneImage(scene)}
         ${scene.title ? `<h1>${escapeHtml(scene.title)}</h1>` : ""}
         <div class="narrative">${scene.text.map(p => `<p>${escapeHtml(p)}</p>`).join("")}</div>
-        ${scene.image ? `<div class="scene-image"><img src="${escapeHtml(scene.image)}" alt="" /></div>` : ""}
         ${(scene.actions ?? []).map(action => actionCard(action, state.completedActions.includes(action.id))).join("")}
         <div class="choices">
           ${choices.map(choice => `<button class="choice ${linearAdvance ? "continue-choice" : ""}" data-choice="${escapeHtml(choice.id)}"><span>${escapeHtml(choice.label)}</span><b>→</b></button>`).join("")}
