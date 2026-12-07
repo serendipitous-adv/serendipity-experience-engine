@@ -26,6 +26,8 @@ export interface RealWorldAction {
   safeAlternative?: string;
 }
 
+export interface SceneHotspot { id: string; label: string; prompt: string; effects?: Effect[]; }
+export interface GameScreen { location: string; objective: string; environment: "station" | "signal-board" | "player-state" | "journal" | "save-terminal"; hotspots: SceneHotspot[]; }
 export interface Scene {
   id: string;
   eyebrow?: string;
@@ -36,6 +38,7 @@ export interface Scene {
   imageCredit?: string;
   imageSource?: string;
   visualPhase?: "ordinary" | "fracture" | "possibility";
+  gameScreen?: GameScreen;
   actions?: RealWorldAction[];
   choices: Choice[];
 }
