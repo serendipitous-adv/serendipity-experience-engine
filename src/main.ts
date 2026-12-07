@@ -110,5 +110,6 @@ function renderCatalog(
     event.preventDefault();
     onPlay();
   });
-  root.querySelector<HTMLButtonElement>("#open-studio")?.addEventListener("click", onOpenStudio);\n  root.querySelector<HTMLButtonElement>("#back-home")?.addEventListener("click", onHome);
+  root.querySelector<HTMLButtonElement>("#open-studio")?.addEventListener("click", onOpenStudio);
+  root.querySelector<HTMLButtonElement>("#back-home")?.addEventListener("click", onHome);
 }
