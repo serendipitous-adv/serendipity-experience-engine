@@ -20,11 +20,11 @@ if (errors.length) {
   const showCatalog = () => renderCatalog(root, runtime, showPlay, showStudio);
   const showPlay = () => render(root, runtime, showStudio, showCatalog);
   showStudio = () => renderStudio(root, pkg, showPlay);
-  showHome();
+  showHome(root, runtime, showPlay, showStudio);
 }
 
 
-function showHome() {
+function showHome(root: HTMLElement, runtime: ExperienceRuntime, onPlay: () => void, onOpenStudio: () => void) {
   const state = runtime.state;
   const routeNames: Record<string,string> = {home:"Home",map:"Map",messages:"Messages",seeds:"Seeds",quests:"Quests",guilds:"Guilds",stories:"Stories",profile:"Profile"};
   let route = "home";
@@ -51,7 +51,7 @@ function showHome() {
     }
     root.innerHTML = '<header class="world-header"><button class="world-brand" data-route="home"><b>S·N</b><span>SERENDIPITY NETWORK</span></button><span class="session-indicator">● LOCAL SESSION</span></header><main class="world-shell">' + body + '</main><nav class="world-nav">' + nav + '</nav>';
     root.querySelectorAll<HTMLElement>("[data-route]").forEach(el=>el.addEventListener("click",()=>{route=el.dataset.route||"home";draw();}));
-    root.querySelector("#play-chapter")?.addEventListener("click",onPlay);
+    root.querySelector("#play-chapter")?.addEventListener("click",onPlay);\n    root.querySelector("#open-studio-home")?.addEventListener("click",onOpenStudio);
   };
   draw();
 }
