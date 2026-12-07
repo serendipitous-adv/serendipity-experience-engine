@@ -192,3 +192,48 @@ footer span { color: var(--green); padding: 0 7px; }
 .studio-action-row textarea, .studio-artifact-row textarea { resize: vertical; line-height: 1.5; }
 @media (max-width: 900px) { .studio-campaign-fields { grid-template-columns: repeat(2, minmax(0,1fr)); } .studio-action-row, .studio-artifact-row { grid-template-columns: 1fr 1fr; } .studio-action-row .studio-remove, .studio-artifact-row .studio-remove { grid-column: 2; justify-self: end; width: 30px; } }
 @media (max-width: 680px) { .studio-campaign-fields { grid-template-columns: 1fr; } .studio-description { grid-column: auto; } .studio-action-row, .studio-artifact-row { grid-template-columns: 1fr; } .studio-action-row .studio-remove, .studio-artifact-row .studio-remove { grid-column: auto; } }
+
+
+/* Genesis campaign catalog and story progression */
+.catalog-shell { width: min(900px, 90vw); margin: 58px auto 76px; }
+.catalog-intro { max-width: 620px; margin-bottom: 48px; }
+.catalog-intro h1 { margin: 0 0 18px; font-size: clamp(48px, 9vw, 82px); }
+.catalog-intro > p { max-width: 540px; color: #b7cdbd; font-size: 16px; line-height: 1.8; }
+.campaign-progress { margin-top: 30px; max-width: 390px; }
+.campaign-progress > div:first-child { display:flex; justify-content:space-between; align-items:center; color:#83a18a; font:9px 'DM Mono',monospace; letter-spacing:.12em; }
+.campaign-progress strong { color:#dff3e3; font-size:15px; }
+.campaign-progress strong i { color:#78917e; font-style:normal; font-size:11px; }
+.progress-track, .story-progress-track { height:4px; margin-top:10px; background:rgba(145,169,154,.14); border-radius:8px; overflow:hidden; }
+.progress-track span, .story-progress-track span { display:block; height:100%; background:var(--green); transition:width .25s ease; }
+.chapter-index { border-top:1px solid var(--line); }
+.chapter-index-heading { display:flex; justify-content:space-between; align-items:end; padding:22px 0 16px; }
+.chapter-index-heading h2 { margin:0; font-size:24px; font-weight:500; letter-spacing:-.04em; }
+.index-count { color:#718b78; font:10px 'DM Mono',monospace; }
+.chapter-link { display:flex; align-items:center; gap:17px; min-height:78px; padding:13px 17px; border-top:1px solid rgba(157,207,171,.12); text-decoration:none; color:#dce9df; }
+.chapter-link.available { border:1px solid rgba(114,219,145,.43); border-radius:7px; background:linear-gradient(100deg,rgba(43,101,56,.24),rgba(17,38,25,.35)); margin-bottom:7px; }
+.chapter-link.available:hover { border-color:var(--green); background:rgba(43,101,56,.34); }
+.chapter-number { color:#78bd89; font:14px 'DM Mono',monospace; }
+.chapter-copy { display:grid; gap:6px; min-width:0; }
+.chapter-copy strong { font-size:15px; font-weight:500; }
+.chapter-copy small { color:#78927f; font:8px 'DM Mono',monospace; letter-spacing:.11em; }
+.chapter-arrow { margin-left:auto; color:var(--green); font-size:22px; }
+.chapter-lock { margin-left:auto; color:#536d5a; letter-spacing:.2em; }
+.chapter-link.locked { opacity:.68; }
+.genesis-note { display:flex; gap:15px; align-items:flex-start; margin-top:30px; padding:19px; border:1px solid var(--line); border-radius:7px; background:rgba(17,38,25,.55); }
+.genesis-note > span { color:var(--green); font-size:22px; }
+.genesis-note strong { font-size:13px; font-weight:500; }
+.genesis-note p { margin:6px 0 0; color:#91a99a; font-size:12px; line-height:1.7; }
+.story-progress { display:flex; justify-content:space-between; gap:12px; color:#6f8b77; font:8px 'DM Mono',monospace; letter-spacing:.1em; margin:-27px 0 0; }
+.story-progress-track { margin:9px 0 35px; }
+.continue-choice { max-width:230px; min-height:55px; background:rgba(48,108,63,.28); border-color:rgba(114,219,145,.45); }
+.continue-choice span { font:11px 'DM Mono',monospace; letter-spacing:.12em; text-transform:uppercase; }
+.continue-choice:hover { background:rgba(48,108,63,.48); }
+.completion { align-items:flex-start; }
+.completion .secondary { margin-top:12px; }
+@media (max-width:600px) {
+  .catalog-shell { margin-top:38px; }
+  .catalog-intro { margin-bottom:34px; }
+  .chapter-link { min-height:72px; padding:11px 12px; gap:12px; }
+  .chapter-copy strong { font-size:13px; }
+  .story-progress { font-size:7px; }
+}
