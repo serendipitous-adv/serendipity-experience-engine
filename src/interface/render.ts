@@ -16,7 +16,7 @@ function actionCard(action: RealWorldAction, done: boolean): string {
   </section>`;
 }
 
-export function render(root: HTMLElement, runtime: ExperienceRuntime): void {
+export function render(root: HTMLElement, runtime: ExperienceRuntime, onOpenStudio: () => void = () => undefined): void {
   const scene = runtime.scene;
   const state = runtime.state;
   const choices = runtime.availableChoices();
@@ -29,7 +29,7 @@ export function render(root: HTMLElement, runtime: ExperienceRuntime): void {
     <header class="topbar">
       <div class="brand-mark">S<span>·</span>N</div>
       <div class="topbar-title">SERENDIPITY NETWORK <span>EXPERIENCE ENGINE</span></div>
-      <button class="quiet" id="reset">Restart</button>
+      <div class="play-header-actions"><button class="quiet" id="open-studio">Studio ↗</button><button class="quiet" id="reset">Restart</button></div>
     </header>
     <main class="layout">
       <section class="story">
@@ -79,6 +79,7 @@ export function render(root: HTMLElement, runtime: ExperienceRuntime): void {
       render(root, runtime);
     });
   });
+  root.querySelector<HTMLButtonElement>("#open-studio")?.addEventListener("click", onOpenStudio);
   root.querySelector<HTMLButtonElement>("#reset")?.addEventListener("click", () => {
     if (confirm("Restart this experience and erase its local progress?")) {
       runtime.reset();
