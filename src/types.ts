@@ -43,12 +43,22 @@ export interface Artifact {
   symbol?: string;
 }
 
+export interface CampaignChapter {
+  id: string;
+  title: string;
+  chapterNumber: number;
+  totalChapters: number;
+  previousPackageId?: string;
+  finalArtifactId?: string;
+}
+
 export interface ExperiencePackage {
   id: string;
   version: number;
   title: string;
   subtitle: string;
   description: string;
+  campaign?: CampaignChapter;
   startScene: string;
   scenes: Record<string, Scene>;
   artifacts?: Record<string, Artifact>;
