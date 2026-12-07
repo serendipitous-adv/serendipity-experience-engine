@@ -20,7 +20,26 @@ if (errors.length) {
   const showCatalog = () => renderCatalog(root, runtime, showPlay, showStudio);
   const showPlay = () => render(root, runtime, showStudio, showCatalog);
   showStudio = () => renderStudio(root, pkg, showPlay);
-  showCatalog();
+  showWelcome(root, showCatalog);
+}
+
+
+function showWelcome(root: HTMLElement, enterWorld: () => void): void {
+  root.innerHTML = `
+    <main class="welcome-screen">
+      <section class="welcome-content">
+        <div class="welcome-mark" aria-hidden="true">S<span>·</span>N</div>
+        <h1>Welcome.</h1>
+        <button class="enter-world-button" id="enter-world">Enter world</button>
+        <div class="welcome-art" role="img" aria-label="A glowing doorway on a quiet green horizon">
+          <div class="art-halo"></div><div class="art-horizon"></div>
+          <div class="art-path"></div><div class="art-gateway"><div class="art-gateway-light"></div></div>
+          <div class="art-ground"></div>
+        </div>
+      </section>
+    </main>
+  `;
+  root.querySelector<HTMLButtonElement>("#enter-world")?.addEventListener("click", enterWorld);
 }
 
 function renderCatalog(
