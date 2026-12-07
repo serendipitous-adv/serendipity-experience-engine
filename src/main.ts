@@ -16,7 +16,8 @@ if (errors.length) {
   root.innerHTML = `<main class="fatal"><h1>Experience package has errors</h1><ul>${errors.map(e => `<li>${e}</li>`).join("")}</ul></main>`;
 } else {
   const runtime = new ExperienceRuntime(pkg);
+  let showStudio: () => void;
   const showPlay = () => render(root, runtime, showStudio);
-  const showStudio = () => renderStudio(root, pkg, showPlay);
+  showStudio = () => renderStudio(root, pkg, showPlay);
   render(root, runtime, showStudio);
 }
