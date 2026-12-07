@@ -30,34 +30,45 @@ function renderCatalog(
   onOpenStudio: () => void
 ): void {
   const completed = runtime.state.completed;
+  const chapters = [
+    ["01", "The Glitch", "GAME STATE", "Discoveries · flags · journal · saved progress", true],
+    ["02", "The Balloon", "REWARDS & INVENTORY", "Collectibles · completion rewards · collections", false],
+    ["03", "The Other Player", "PLAYER-TO-PLAYER EXCHANGE", "Identity · gifting · receiving", false],
+    ["04", "The Patch", "LOCAL WORLDS", "Independent places · local rules · access", false],
+    ["05", "The Quest", "CREATION & PUBLISHING", "Create · publish · play · complete", false],
+    ["06", "The Alchemy", "CONTRIBUTION SYSTEMS", "Resources · collaboration · reward allocation", false],
+    ["07", "The Commons", "SHARED STEWARDSHIP", "Shared assets · access · responsibilities", false],
+    ["08", "The Network", "FEDERATION", "Discovery · interoperability · connected patches", false],
+    ["09", "The Invitation", "REAL-WORLD PLAY", "Actions · seeds · participation", false]
+  ] as const;
+
   root.innerHTML = `
     <header class="topbar catalog-topbar">
       <div class="brand-mark">S<span>·</span>N</div>
-      <div class="topbar-title">SERENDIPITY NETWORK <span>GENESIS EXPERIENCE / SYSTEM STATUS: UNSTABLE</span></div>
+      <div class="topbar-title">SERENDIPITY NETWORK <span>GENESIS EXPERIENCE / MECHANICS PROTOCOL</span></div>
       <div class="play-header-actions"><button class="quiet" id="open-studio">Studio ↗</button></div>
     </header>
     <main class="catalog-shell">
       <section class="catalog-intro">
-        <div class="eyebrow">A NINE-CHAPTER INTERRUPTION</div>
-        <h1>The world is<br>not as fixed as it looks.</h1>
-        <p>You were told this was a game. That's true. It just isn't the whole truth.</p>
-        <div class="catalog-signal"><span class="signal-dot"></span> CONNECTION ESTABLISHED · REALITY CHECK PENDING</div>
+        <div class="eyebrow">A NINE-CHAPTER PLAYABLE INTRODUCTION</div>
+        <h1>Learn the game.<br>Then change the game.</h1>
+        <p>Nine short chapters introduce the mechanics that make a player-powered world possible. Each chapter teaches one system by letting you use it.</p>
+        <div class="catalog-signal"><span class="signal-dot"></span> CAMPAIGN STATUS · ${completed ? "CHAPTER 01 COMPLETE" : "CHAPTER 01 READY"}</div>
         <div class="campaign-progress"><div><span>CHAPTER BALLOONS</span><strong>${completed ? "1" : "0"} <i>/ 9</i></strong></div><div class="progress-track"><span style="width:${completed ? "11.11" : "0"}%"></span></div></div>
       </section>
       <section class="chapter-index">
-        <div class="chapter-index-heading"><div><div class="eyebrow">GENESIS PROTOCOL</div><h2>Break the matrix</h2></div><span class="index-count">01 — 09</span></div>
-        <a class="chapter-link available" href="#chapter-1" id="chapter-1">
-          <span class="chapter-number">01</span><span class="chapter-copy"><strong>The Glitch</strong><small>${completed ? "COMPLETED · CHAPTER BALLOON EARNED" : "SIGNAL DETECTED · ENTER"}</small></span><span class="chapter-arrow">${completed ? "↻" : "→"}</span>
-        </a>
-        ${[
-          ["02","The Balloon"],["03","The Other Player"],["04","The Patch"],
-          ["05","The Quest"],["06","The Alchemy"],["07","The Commons"],
-          ["08","The Network"],["09","The Invitation"]
-        ].map(([number,title]) => `<div class="chapter-link locked"><span class="chapter-number">${number}</span><span class="chapter-copy"><strong>${title}</strong><small> SIGNAL NOT YET RECEIVED </small></span><span class="chapter-lock">···</span></div>`).join("")}
+        <div class="chapter-index-heading"><div><div class="eyebrow">GENESIS MECHANICS</div><h2>Break the matrix</h2></div><span class="index-count">01 — 09</span></div>
+        ${chapters.map(([number,title,mechanic,summary,available]) => `
+          <${available ? "a" : "div"} class="chapter-link ${available ? "available" : "locked"}" ${available ? 'href="#chapter-1" id="chapter-1"' : ""}>
+            <span class="chapter-number">${number}</span>
+            <span class="chapter-copy"><strong>${title}</strong><small>${mechanic} · ${summary}</small></span>
+            <span class="${available ? "chapter-arrow" : "chapter-lock"}">${available ? (completed ? "↻" : "→") : "···"}</span>
+          </${available ? "a" : "div"}>
+        `).join("")}
       </section>
-      <section class="genesis-note"><span>✳</span><div><strong>THIS IS NOT THE ENDGAME</strong><p>Nine chapter balloons become one Genesis Balloon: the threshold from understanding the game to participating in its real-world ecosystem. The objective is not to win. It's to unlock agency — yours, and ours.</p></div></section>
+      <section class="genesis-note"><span>✳</span><div><strong>NINE MECHANICS. ONE THRESHOLD.</strong><p>Each chapter awards one chapter balloon. All nine chapter balloons combine into a separate Genesis Balloon: an invitation to take what you have learned into the real world. Later mechanics are shown as the roadmap, not as features that are already live.</p></div></section>
     </main>
-    <footer>YOU ARE NOT REQUIRED TO BELIEVE ANYTHING <span>·</span> JUST KEEP LOOKING</footer>
+    <footer>PLAY AT YOUR OWN PACE <span>·</span> CHAPTER PROGRESS SAVED ON THIS DEVICE</footer>
   `;
   root.querySelector<HTMLAnchorElement>("#chapter-1")?.addEventListener("click", event => {
     event.preventDefault();
